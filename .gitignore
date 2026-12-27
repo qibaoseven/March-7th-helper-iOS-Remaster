@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+ios-webview-host/Vendor/
+ios-webview-host/Resources/python-runtime/
+ios-webview-host/Resources/m7a-src/
+ios-webview-host/build/
+ios-webview-host/.build/
+*.log

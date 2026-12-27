@@ -28,7 +28,7 @@ date -u +"%FT%TZ build" > ci/trigger-ios-linux.txt
 git commit -am "trigger ios build" && git push
 ```
 
-两个 workflow 开始后会执行 `ci/race-cancel.sh`：哪个 runner 先真正开始跑，哪个就通过 GitHub API 取消另一个（排队中的 macOS 通常是慢的那边）。产物推到各自分支：
+两个 workflow 会并行构建；任意一边先构建成功后，会执行 `ci/race-cancel.sh` 通过 GitHub API 取消另一条仍在跑的任务（失败不会误杀另一条）。实测 macOS 15 runner 约 1 分钟出包，Ubuntu xtool 首次全量编译明显更慢，因此通常由 macOS 路先完成。产物推到各自分支：
 
 - macOS 15：`ci-output-ios-macos/`（`M7AWebViewHost.ipa`、`M7AWebViewHost-dSYM.zip`、`status.txt`、`tail.txt`、`build.log.gz`、`Info.txt`、`app-verify.txt`）
 - Ubuntu xtool：`ci-output-ios-linux/`（同上文件，含 `ipa-listing.txt`）
