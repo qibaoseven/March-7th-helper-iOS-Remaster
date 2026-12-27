@@ -1000,6 +1000,10 @@
         spoofedVisibilityState: document.visibilityState,
         innerWidth: window.innerWidth,
         innerHeight: window.innerHeight,
+        screenWidth: window.screen ? window.screen.width : 0,
+        screenHeight: window.screen ? window.screen.height : 0,
+        outerWidth: window.outerWidth,
+        outerHeight: window.outerHeight,
         dpr: window.devicePixelRatio,
         video: src ? {
           found: true,

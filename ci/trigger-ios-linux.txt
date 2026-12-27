@@ -1,1 +1,1 @@
-2026-12-27T13:41:25Z visible viewport 1920x1080 native
+2026-12-27T13:48:04Z spoof screen 16:9 for cloud game sdk

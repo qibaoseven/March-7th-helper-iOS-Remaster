@@ -13,6 +13,38 @@ let MAX_HTTP_BODY_BYTES = 4 * 1024 * 1024
 
 // MARK: - 登录 iframe 注册脚本（只注入子 frame，与 macOS 版一致）
 
+// 云游戏前端会用 window.screen.width/height 作为“设备屏幕”上报并决定渲染比例。
+// iPad 物理屏约 4:3（1180x820），即使 WKWebView 逻辑视口是 16:9，云游戏仍会把游戏画面
+// 按 1.44:1 渲染后再塞进 1080p 流里（左右黑边），导致 1920x1080 模板全部失配。
+// 这里在页面脚本执行前把 screen/outer 尺寸伪装成当前 16:9 逻辑视口。
+private let SCREEN_ASPECT_SHIM_SCRIPT = """
+(function () {
+  'use strict';
+  function vw() {
+    var v = Number(window.innerWidth);
+    return v > 1 ? Math.round(v) : 1920;
+  }
+  function vh() {
+    var v = Number(window.innerHeight);
+    return v > 1 ? Math.round(v) : 1080;
+  }
+  function landW() { return Math.max(vw(), vh()); }
+  function landH() { return Math.min(vw(), vh()); }
+  function def(obj, prop, getter) {
+    try { Object.defineProperty(obj, prop, { configurable: true, get: getter }); } catch (_) {}
+  }
+  var scr = window.screen;
+  if (scr) {
+    def(scr, 'width', landW);
+    def(scr, 'height', landH);
+    def(scr, 'availWidth', landW);
+    def(scr, 'availHeight', landH);
+  }
+  def(window, 'outerWidth', vw);
+  def(window, 'outerHeight', vh);
+})();
+"""
+
 private let LOGIN_IFRAME_REGISTER_SCRIPT = """
 (function () {
   'use strict';
@@ -256,6 +288,11 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         } else {
             NSLog("[m7a-ios-host] WARNING: webkit_bridge.js not found in bundle")
         }
+        ucc.addUserScript(WKUserScript(
+            source: SCREEN_ASPECT_SHIM_SCRIPT,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: false
+        ))
         ucc.addUserScript(WKUserScript(
             source: LOGIN_IFRAME_REGISTER_SCRIPT,
             injectionTime: .atDocumentEnd,
