@@ -1,1 +1,1 @@
-2026-12-27T13:48:04Z spoof screen 16:9 for cloud game sdk
+2026-12-27T14:12:02Z v14 native frame + fast screen scan + click_enter first

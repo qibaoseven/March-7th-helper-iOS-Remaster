@@ -1,0 +1,235 @@
+--- a/module/game/cloud_webkit.py
++++ b/module/game/cloud_webkit.py
+@@ -1700,6 +1700,20 @@
+                     f"WebKit 抓帧宽高比异常：图像 {img.width}x{img.height}（源 {src_info}），"
+                     f"目标 {expected_w}x{expected_h}；宿主页面视口应保持 16:9"
+                 )
++            # 关键：/capture 返回的是云游戏视频流原生像素（实测 1600×900），模板图片就是按该原生
++            # 像素尺度抠取的。保留原生帧，用 screenshot_scale_factor 把坐标映射回 1920×1080 逻辑空间；
++            # 若强行放大到 1920×1080，所有界面模板都会整体偏小 0.833 倍而无法过 0.88/0.9 阈值。
++            if is_source_crop and abs(src_ratio - 16 / 9) <= 0.02:
++                scale_factor = img.width / float(max(1, expected_w))
++                pos = (left, top, img.width, img.height)
++                if not getattr(self, "_native_frame_logged", False):
++                    self._native_frame_logged = True
++                    src_info = f"{src_size[0]}x{src_size[1]}" if src_size else "unknown"
++                    self._log_info(
++                        f"WebKit 原生帧 {img.width}x{img.height}（源 {src_info}），"
++                        f"保留原生像素匹配模板，坐标系数 {scale_factor:.4f}"
++                    )
++                return img, pos, scale_factor
+             img = img.resize((expected_w, expected_h), Image.Resampling.BILINEAR)
+ 
+         return img, (left, top, img.width, img.height), 1
+--- a/module/screen/screen.py
++++ b/module/screen/screen.py
+@@ -9,6 +9,7 @@
+ 
+ import cv2
+ import numpy as np
++from PIL import Image
+ 
+ from utils.color import green
+ from utils.singleton import SingletonMeta
+@@ -35,6 +36,17 @@
+ 
+ _FATAL_SCREEN_ERRORS = (AdbError, WebCloudError, InputInterrupted, GameWindowLost, ProfileAssetNotFoundError)
+ 
++
++def _is_full_frame(frame):
++    """iOS 原生视频帧可能是 1600×900（其它 16:9 分辨率也可），不再要求必须等于 1920×1080。"""
++    if frame is None:
++        return False
++    try:
++        fw, fh = frame.size
++        return fw > 0 and fh > 0 and abs(fw / float(fh) - 16.0 / 9.0) <= 0.02
++    except Exception:
++        return False
++
+ _CHARACTER_CLAIM_POPUP_TITLE = "交错的旋律"
+ _CHARACTER_CLAIM_POPUP_HINT = "领取角色"
+ _CHARACTER_CLAIM_REVEAL_HINTS = ("耀嘉音", "同谐")
+@@ -325,7 +337,7 @@
+     def _match_known_screen_on_frame(self, candidate_screens=None):
+         """在当前完整帧上只读检测是否已回到已知界面（不做 OCR 回退，不触发自动恢复）。"""
+         frame = getattr(auto, "screenshot", None)
+-        if frame is None or getattr(frame, "size", None) != get_ui_profile(cfg).resolution:
++        if not _is_full_frame(frame):
+             return False
+         screen_map = self.screen_map
+         if candidate_screens is not None:
+@@ -566,7 +578,7 @@
+             pause_ctl.checkpoint()
+             autotry, max_retries = False, 1
+             frame = getattr(auto, "screenshot", None)
+-            if frame is None or frame.size != get_ui_profile(cfg).resolution:
++            if not _is_full_frame(frame):
+                 self._reset_screen_state()
+                 return False
+         auto_recover = autotry and not touch
+@@ -640,21 +652,33 @@
+ 
+             import psutil
+             mem = psutil.virtual_memory()
+-            if len(target_map) > 1 and mem.available > 2 * 1024**3:
+-                executor = ThreadPoolExecutor(max_workers=min(len(target_map), os.cpu_count() or 4, 8))
+-                try:
+-                    futures = [executor.submit(find_screen, name, screen) for name, screen in target_map.items()]
+-                    for future in as_completed(futures):
+-                        if future.result() is not None:
++
++            def scan_screens(mapping):
++                if len(mapping) > 1 and mem.available > 2 * 1024**3:
++                    executor = ThreadPoolExecutor(max_workers=min(len(mapping), os.cpu_count() or 4, 8))
++                    try:
++                        futures = [executor.submit(find_screen, name, screen) for name, screen in mapping.items()]
++                        for future in as_completed(futures):
++                            if future.result() is not None:
++                                break
++                    finally:
++                        # 后续导航会替换 auto.screenshot；等待已开始的识别结束，避免它们读到下一步的局部截图。
++                        executor.shutdown(wait=True, cancel_futures=True)
++                else:
++                    for name, screen in mapping.items():
++                        find_screen(name, screen)
++                        if self.current_screen:
+                             break
+-                finally:
+-                    # 后续导航会替换 auto.screenshot；等待已开始的识别结束，避免它们读到下一步的局部截图。
+-                    executor.shutdown(wait=True, cancel_futures=True)
+-            else:
+-                for name, screen in target_map.items():
+-                    find_screen(name, screen)
+-                    if self.current_screen:
+-                        break
++
++            fast_names = []
++            if not touch and len(target_map) > 8 and i == 0:
++                fast_names = self._fast_screen_candidates(auto.screenshot, target_map, top_k=4)
++            if fast_names:
++                scan_screens({name: target_map[name] for name in fast_names if name in target_map})
++            if not self.current_screen:
++                remaining = ({name: definition for name, definition in target_map.items()
++                              if name not in set(fast_names)} if fast_names else target_map)
++                scan_screens(remaining)
+ 
+             if not recognition_allowed():
+                 self._reset_screen_state()
+@@ -822,7 +846,7 @@
+         if take_screenshot:
+             auto.take_screenshot()
+         frame = auto.screenshot
+-        if frame is None or frame.size != get_ui_profile(cfg).resolution:
++        if not _is_full_frame(frame):
+             return None
+         path = get_ui_profile(cfg).resolve_image_path(definition["image_path"])
+         template = ImageUtils.read_image(path)
+@@ -871,7 +895,7 @@
+         if not regions:
+             return False
+         frame = auto.screenshot
+-        if frame is None or frame.size != get_ui_profile(cfg).resolution:
++        if not _is_full_frame(frame):
+             return False
+ 
+         try:
+@@ -915,6 +939,55 @@
+         self.logger.debug(f"已通过界面文字识别：{definition['name']}")
+         return True
+ 
++    def _fast_screen_candidates(self, frame, target_map, top_k=4):
++        """iOS 纯 Python 模板匹配慢：先用 0.5× 灰度缩略图粗筛，再对少量候选做全分辨率校验。"""
++        try:
++            from concurrent.futures import ThreadPoolExecutor
++
++            fw, fh = frame.size
++            small_img = frame.convert("L").resize(
++                (max(1, int(fw * 0.5)), max(1, int(fh * 0.5))), Image.Resampling.BILINEAR
++            )
++            small = np.asarray(small_img, dtype=np.float32)
++
++            def score_one(item):
++                screen_name, definition = item
++                paths = definition.get("image_path")
++                paths = paths if isinstance(paths, (list, tuple)) else [paths]
++                best = None
++                for image_path in paths:
++                    path = get_ui_profile(cfg).resolve_image_path(image_path)
++                    template = ImageUtils.read_image(path, cv2.IMREAD_GRAYSCALE)
++                    if template is None:
++                        continue
++                    th, tw = template.shape[:2]
++                    sw, sh = max(1, int(round(tw * 0.5))), max(1, int(round(th * 0.5)))
++                    if sh >= small.shape[0] or sw >= small.shape[1]:
++                        continue
++                    scaled = cv2.resize(template, (sw, sh), interpolation=cv2.INTER_AREA)
++                    result = cv2.matchTemplate(small, scaled, cv2.TM_CCOEFF_NORMED)
++                    if result.size:
++                        score = float(np.nanmax(result))
++                        if best is None or score > best:
++                            best = score
++                return best, screen_name
++
++            items = list(target_map.items())
++            workers = min(len(items), os.cpu_count() or 4, 8)
++            if workers > 1:
++                with ThreadPoolExecutor(max_workers=workers) as pool:
++                    scored = list(pool.map(score_one, items))
++            else:
++                scored = [score_one(item) for item in items]
++            scored = [(score, name) for score, name in scored if score is not None]
++            scored.sort(reverse=True)
++            picked = [name for _, name in scored[:top_k]]
++            self.logger.debug(f"界面粗筛候选：{picked}")
++            return picked
++        except Exception as e:
++            self.logger.debug(f"界面粗筛失败，回退全量扫描：{e}")
++            return []
++
+     def _find_image(self, image_path, find_type, threshold=None, **kwargs):
+         """
+         支持 image_path 为字符串或字符串列表（或元组）。
+--- a/tasks/game/__init__.py
++++ b/tasks/game/__init__.py
+@@ -425,7 +425,24 @@
+         if getattr(cloud_game, "dismiss_web_overlays", lambda: False)():
+             time.sleep(0.5)
+ 
+-        # 云游戏可能直接恢复到上次游玩的游戏画面，不显示「点击进入」；先识别已知游戏界面，
++        def cloud_click_element(*args, **kwargs):
++            kwargs.setdefault("prefer_frame_screenshot", False)
++            return auto.click_element(*args, **kwargs)
++
++        # 点击进入：先只匹配单个模板。iOS 纯 Python 模板匹配每次约 0.5-1 秒，
++        # 旧逻辑先扫描全部 50+ 界面模板，导致标题页几十秒都不点「点击进入」。
++        if cloud_click_element("./assets/images/screen/click_enter.png", "image", 0.9):
++            log.info("已点击「点击进入」，等待游戏画面加载")
++            return True
++        # 原生帧与模板若存在轻微分辨率偏差时补一次宽松匹配（不改变正常 0.9 阈值路径）。
++        if cloud_click_element("./assets/images/screen/click_enter.png", "image", 0.82):
++            log.info("已点击「点击进入」（宽松匹配），等待游戏画面加载")
++            return True
++        if cloud_click_element("./assets/images/screen/click_enter.png", "image", 0.82,
++                               scale_range=(1.15, 1.3)):
++            log.info("已点击「点击进入」（缩放匹配），等待游戏画面加载")
++            return True
++        # 云游戏可能直接恢复到上次游玩的游戏画面，不显示「点击进入」；此时再识别已知游戏界面，
+         # 避免在 click_enter 模板上白等整个 start_game_timeout。
+         try:
+             if screen.get_current_screen(autotry=False, max_retries=1) and screen.current_screen not in (
+@@ -434,15 +451,6 @@
+                 return True
+         except (RuntimeError, OSError):
+             pass
+-
+-        def cloud_click_element(*args, **kwargs):
+-            kwargs.setdefault("prefer_frame_screenshot", False)
+-            return auto.click_element(*args, **kwargs)
+-
+-        # 点击进入
+-        if cloud_click_element("./assets/images/screen/click_enter.png", "image", 0.9):
+-            log.info("已点击「点击进入」，等待游戏画面加载")
+-            return True
+         # 同意浏览器授权
+         if cloud_click_element("./assets/images/screen/cloud/agree_to_authorize.png", "image", 0.9, take_screenshot=False):
+             time.sleep(0.5)
