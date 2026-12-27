@@ -190,6 +190,17 @@ int m7a_py_init(const char* home, const char* searchPaths, const char* bootstrap
         Py_DECREF(result);
     }
     m7a_trace("m7a_py_init complete");
+    // Py_InitializeFromConfig 会让初始化线程一直持有 GIL。GCD 的串行队列不保证
+    // 后续 block 永远跑在同一 OS 线程上；一旦换线程，PyGILState_Ensure 会永久等
+    // 一个永远不会释放的 GIL。这里显式释放初始化线程的 GIL，后续每次调用都由
+    // m7a_py_call 的 PyGILState_Ensure / PyGILState_Release 正确管理。
+    PyThreadState* saved_tstate = PyEval_SaveThread();
+    if (!saved_tstate) {
+        m7a_set_error("PyEval_SaveThread failed");
+        m7a_trace("PyEval_SaveThread returned NULL");
+        return -1;
+    }
+    m7a_trace("PyEval_SaveThread OK (GIL released)");
     return 0;
 
 fail:
@@ -211,8 +222,9 @@ char* m7a_py_call(const char* payloadJson) {
     }
     if (!payloadJson) payloadJson = "{}";
 
+    m7a_trace("acquiring GIL");
     PyGILState_STATE gil = PyGILState_Ensure();
-    m7a_trace("importing m7a_ios");
+    m7a_trace("GIL acquired; importing m7a_ios");
     PyObject* mod = PyImport_ImportModule("m7a_ios");
     if (!mod) {
         capture_python_error();
