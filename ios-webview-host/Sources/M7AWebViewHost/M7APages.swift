@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 // MARK: - 概览
@@ -567,7 +568,7 @@ struct SettingsPage: View {
             } header: {
                 Label("后台保活", systemImage: "pip")
             } footer: {
-                Text("当前状态：画中画 \(env.pipActive ? "活跃" : "未激活") · 静音音频 \(env.silentAudioOn ? "运行" : "关闭") · 粗定位 \(env.locationOn ? "运行" : "关闭")")
+                Text("当前状态：画中画 \(env.pipActive ? "活跃" : "未激活")（约 \(String(format: "%.1f", 1.0 / max(0.1, env.config.pipInterval))) fps） · 静音音频 \(env.silentAudioOn ? "运行" : "关闭") · 粗定位 \(env.locationOn ? "运行" : "关闭")")
             }
 
             Section {

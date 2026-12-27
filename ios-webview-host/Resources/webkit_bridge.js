@@ -245,6 +245,19 @@
           : false;
       }
     });
+    // WebKit 前缀版本也一起伪装，避免部分页面只读 webkitVisibilityState 后限流/暂停串流。
+    try {
+      Object.defineProperty(Document.prototype, 'webkitVisibilityState', {
+        configurable: true,
+        enumerable: true,
+        get: function () { return spoofVisibility ? 'visible' : 'visible'; }
+      });
+      Object.defineProperty(Document.prototype, 'webkitHidden', {
+        configurable: true,
+        enumerable: true,
+        get: function () { return false; }
+      });
+    } catch (_) {}
     Document.prototype.hasFocus = function () {
       return true;
     };
@@ -323,6 +336,13 @@
       obj.showGameMenuSettingGuide = false;
       obj.gameLang = 'zh-CN';
       localStorage.setItem(lsKey, JSON.stringify(obj));
+    }
+  } catch (_) {}
+
+  // 4.5 iOS WebKit 音频会话类型：声明为 playback，避免 App 切后台后内联视频进入「假播放但冻结」状态。
+  try {
+    if (navigator && navigator.audioSession) {
+      navigator.audioSession.type = 'playback';
     }
   } catch (_) {}
 
@@ -1413,6 +1433,13 @@
       var src = findVideoSource();
       if (!src) return { ok: false, error: 'no_video_element' };
       hookMedia(src);
+      // 后台恢复/休眠后 <video> 可能被暂停；抓帧前尝试自动恢复，避免一直拿到同一帧。
+      if (src && src.tagName === 'VIDEO' && src.paused && typeof src.play === 'function') {
+        try {
+          var playRet = src.play();
+          if (playRet && typeof playRet.catch === 'function') playRet.catch(function () {});
+        } catch (_) {}
+      }
       var dims = getSourceDims(src);
       if (!dims.width || !dims.height) {
         return { ok: false, error: 'source_zero_dims', dims: dims };
@@ -1829,6 +1856,51 @@
         wasPaused: wasPaused,
         paused: !!v.paused,
         readyState: v.readyState,
+        rvfcFrames: rvfcState.presentedFrames
+      };
+    },
+
+    streamHealth: function () {
+      var v = findVideoSource();
+      if (!v || v.tagName !== 'VIDEO') return { ok: false, reason: 'no_video' };
+      return {
+        ok: true,
+        paused: !!v.paused,
+        currentTime: Number(v.currentTime || 0),
+        readyState: Number(v.readyState || 0),
+        rvfcFrames: rvfcState.presentedFrames,
+        visibilityState: String(document.visibilityState || '')
+      };
+    },
+
+    // 更强力：后台恢复后 WebKit 可能处于「paused=false 但 currentTime 不前进」的冻结态，
+    // 单纯 play() 无效；pause()→play() 可重新拉起解码器（含 ringer switch 静音场景）。
+    reviveVideo: function () {
+      var v = findVideoSource();
+      if (!v) return { ok: false, reason: 'no_video' };
+      hookMedia(v);
+      var before = {
+        paused: !!v.paused,
+        currentTime: Number(v.currentTime || 0),
+        readyState: Number(v.readyState || 0),
+        rvfcFrames: rvfcState.presentedFrames
+      };
+      try {
+        if (typeof v.pause === 'function') v.pause();
+      } catch (_) {}
+      try {
+        if (typeof v.play === 'function') {
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+      } catch (_) {}
+      ensureInsidePlayer();
+      return {
+        ok: true,
+        before: before,
+        paused: !!v.paused,
+        currentTime: Number(v.currentTime || 0),
+        readyState: Number(v.readyState || 0),
         rvfcFrames: rvfcState.presentedFrames
       };
     },

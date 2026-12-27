@@ -170,6 +170,16 @@ int m7a_py_init(const char* home, const char* searchPaths, const char* bootstrap
         m7a_trace("running bootstrap file via PyRun_FileExFlags");
         PyObject* main_mod = PyImport_AddModule("__main__");
         PyObject* globals = PyModule_GetDict(main_mod);
+        if (globals) {
+            // PyRun_FileExFlags 不会自动写入 __file__；立即初始化解释器后可用 PyUnicode_*。
+            PyObject* file_obj = PyUnicode_DecodeFSDefault(bootstrapFile);
+            if (file_obj) {
+                PyDict_SetItemString(globals, "__file__", file_obj);
+                Py_DECREF(file_obj);
+            } else {
+                PyErr_Clear();
+            }
+        }
         PyObject* result = PyRun_FileExFlags(fp, bootstrapFile, Py_file_input, globals, globals, 1, NULL);
         m7a_trace("PyRun_FileExFlags returned");
         if (!result) {

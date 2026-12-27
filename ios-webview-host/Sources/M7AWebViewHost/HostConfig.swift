@@ -22,12 +22,13 @@ struct HostConfig {
     var idleExitSeconds: Double = 0     // >0 时：超过这么久没有控制请求就自动 releaseAll + stopGame 并退出，0 = 关闭
     var pipKeepAlive: Bool = true       // 用画中画（AVSampleBufferDisplayLayer 内容源）显示实时进度并保活后台
     var pipAutoStart: Bool = true       // App 即将切后台时自动拉起画中画
-    var pipInterval: Double = 1.0       // 画中画喂帧间隔（秒）
+    var pipInterval: Double = 0.2       // 画中画喂帧间隔（秒）；默认 5fps，避免 1fps 卡顿
     var pipQuality: Double = 0.6        // 画中画截图 JPEG 质量
     var silentAudioKeepAlive: Bool = true   // 循环播放静音音频保活（UIBackgroundModes: audio）
     var locationKeepAlive: Bool = true      // 粗定位持续上报保活（UIBackgroundModes: location + 位置权限）
     var locationAccuracyMeters: Double = 3000 // 粗定位精度（米）：<=10 十米级 / <=100 百米级 / <=1000 公里级 / 更大 3 公里级
     var locationIndicator: Bool = false     // true 时后台定位会显示状态栏箭头/蓝色胶囊（Always 权限下可关）
+    var configVersion: Int = 2              // 配置迁移版本：旧版 pipInterval=1.0 自动升级为 0.2s
 
     static var documentsDir: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -48,6 +49,8 @@ struct HostConfig {
 
     static func load() -> HostConfig {
         var cfg = HostConfig()
+        // 文件里没有 configVersion 字段时视为 v1 旧配置，下面会触发一次迁移。
+        cfg.configVersion = 0
         if let data = try? Data(contentsOf: configFileURL),
            let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
             if let v = obj["mode"] as? String { cfg.mode = (v == "visible") ? "visible" : "stealth" }
@@ -74,6 +77,7 @@ struct HostConfig {
             if let v = obj["locationKeepAlive"] as? Bool { cfg.locationKeepAlive = v }
             if let v = obj["locationAccuracyMeters"] as? NSNumber { cfg.locationAccuracyMeters = v.doubleValue }
             if let v = obj["locationIndicator"] as? Bool { cfg.locationIndicator = v }
+            if let v = obj["configVersion"] as? NSNumber { cfg.configVersion = v.intValue }
         }
 
         var changed = false
@@ -88,7 +92,14 @@ struct HostConfig {
         if cfg.stealthAlpha < 0.001 || cfg.stealthAlpha > 1.0 { cfg.stealthAlpha = 0.01 }
         if cfg.stealthWidth < 320 { cfg.stealthWidth = 1280 }
         if cfg.stealthHeight < 240 { cfg.stealthHeight = 720 }
-        if cfg.pipInterval < 0.3 { cfg.pipInterval = 0.3 }
+        if cfg.configVersion < 2 {
+            // v1 默认 1.0s（约 1fps）体感太卡，升级到 0.2s（5fps）；用户自定义的非 1.0 值保留。
+            if abs(cfg.pipInterval - 1.0) < 0.001 || cfg.pipInterval <= 0 { cfg.pipInterval = 0.2 }
+            cfg.configVersion = 2
+            changed = true
+        }
+        if cfg.pipInterval < 0.1 { cfg.pipInterval = 0.1 }
+        if cfg.pipInterval > 2.0 { cfg.pipInterval = 2.0 }
         if cfg.pipQuality < 0.2 || cfg.pipQuality > 1.0 { cfg.pipQuality = 0.6 }
         if cfg.locationAccuracyMeters < 10 { cfg.locationAccuracyMeters = 10 }
         if changed || !FileManager.default.fileExists(atPath: configFileURL.path) {
@@ -123,6 +134,7 @@ struct HostConfig {
             "locationKeepAlive": locationKeepAlive,
             "locationAccuracyMeters": locationAccuracyMeters,
             "locationIndicator": locationIndicator,
+            "configVersion": configVersion,
         ]
         do {
             try FileManager.default.createDirectory(at: HostConfig.documentsDir, withIntermediateDirectories: true)

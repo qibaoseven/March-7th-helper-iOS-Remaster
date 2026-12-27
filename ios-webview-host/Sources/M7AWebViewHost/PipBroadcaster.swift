@@ -22,6 +22,10 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     private(set) var lastError: String = ""
     private(set) var startedCount = 0
     private(set) var stopCount = 0
+    private(set) var feedCount = 0
+    private(set) var emptyFrameCount = 0
+    private(set) var lastFrameAt: Date?
+    private var lastReviveKick = Date.distantPast
     var autoStartEnabled = false
 
     init(host: IOSWebCloudHost) {
@@ -182,6 +186,10 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
             "lastError": lastError,
             "layerReady": displayLayer.isReadyForMoreMediaData,
             "layerStatus": displayLayer.status.rawValue,
+            "feedCount": feedCount,
+            "emptyFrameCount": emptyFrameCount,
+            "lastFrameAge": lastFrameAt.map { Int(Date().timeIntervalSince($0) * 1000) } ?? -1,
+            "interval": max(0.1, host?.config.pipInterval ?? 0.2),
         ]
     }
 
@@ -189,13 +197,17 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
 
     private func beginFeeding() {
         guard timer == nil else { return }
-        let interval = max(0.3, host?.config.pipInterval ?? 1.0)
-        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+        let interval = max(0.1, host?.config.pipInterval ?? 0.2)
+        // 使用 .common 模式：前台滚动/拖拽或后台 runloop 活动时也能按间隔刷新。
+        let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 await self?.feedOnce()
             }
         }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
         Task { @MainActor in
+            _ = await self.host?.reviveVideoForBackground()
             await self.feedOnce()
         }
     }
@@ -208,7 +220,18 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
         if displayLayer.status == .failed {
             displayLayer.flush()
         }
-        guard let image = await host.snapshotImageForPiP() else { return }
+        // 后台/可见性切换后 WKWebView 可能把 <video> 暂停或冻结；定期唤醒一次，
+        // 让后续 captureFrame 拿到的是新帧而不是静止画面。
+        if Date().timeIntervalSince(lastReviveKick) >= 1.0 {
+            lastReviveKick = Date()
+            _ = await host.reviveVideoForBackground()
+        }
+        guard let image = await host.snapshotImageForPiP() else {
+            emptyFrameCount += 1
+            return
+        }
+        feedCount += 1
+        lastFrameAt = Date()
         guard let pixelBuffer = Self.makePixelBuffer(from: image, maxWidth: 480) else { return }
         enqueue(pixelBuffer: pixelBuffer)
     }

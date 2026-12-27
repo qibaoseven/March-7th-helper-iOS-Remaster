@@ -29,14 +29,24 @@ final class PythonRuntime: ObservableObject {
     @Published private(set) var capabilities: [Capability] = []
     @Published private(set) var taskCount: Int = 0
     @Published private(set) var lastError: String = ""
+    @Published private(set) var hasBootstrap: Bool = false
 
     private let queue = DispatchQueue(label: "top.m7a.ios.python", qos: .userInitiated)
+    private var startCompletions: [() -> Void] = []
 
-    var isReady: Bool { state == .ready }
+    // 一旦 bootstrap 成功过，解释器就已经可用；即使 state 因场景重连/状态抖动被重置也不阻塞任务启动。
+    var isReady: Bool { state == .ready || hasBootstrap }
 
     /// 在后台初始化解释器；完成后在主线程回到 `completion`。
     func start(completion: (() -> Void)? = nil) {
-        if state == .starting || state == .ready { completion?(); return }
+        if hasBootstrap {
+            if state != .ready { state = .ready }
+            completion?()
+            return
+        }
+        if let completion { startCompletions.append(completion) }
+        if state == .ready { finishStart(); return }
+        if state == .starting { return }
         state = .starting
         lastError = ""
         LaunchTrace.trace("PythonRuntime.start scheduled")
@@ -58,7 +68,7 @@ final class PythonRuntime: ObservableObject {
                     self.state = .failed
                     self.lastError = msg
                     self.version = "初始化失败"
-                    completion?()
+                    self.finishStart()
                 }
                 return
             }
@@ -68,9 +78,15 @@ final class PythonRuntime: ObservableObject {
             DispatchQueue.main.async {
                 self.state = .ready
                 self.consumeBootstrap(boot)
-                completion?()
+                self.finishStart()
             }
         }
+    }
+
+    private func finishStart() {
+        let callbacks = startCompletions
+        startCompletions.removeAll()
+        for cb in callbacks { cb() }
     }
 
     /// 异步调用 `m7a_ios.<func>`，回调在主线程。
@@ -138,6 +154,8 @@ final class PythonRuntime: ObservableObject {
             lastError = r.error ?? "bootstrap 失败"
             return
         }
+        hasBootstrap = true
+        if state != .ready { state = .ready }
         version = dict["python"] as? String ?? "—"
         pyVersionLine = dict["version"] as? String ?? ""
         taskCount = dict["task_count"] as? Int ?? 0

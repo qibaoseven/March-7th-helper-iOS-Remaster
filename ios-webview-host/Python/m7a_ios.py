@@ -46,7 +46,11 @@ from collections import deque
 
 _boot_trace("stdlib imports complete")
 APP_VERSION = "1.0.0-ios"
-_SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+try:
+    _SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    # PyBridge 直接执行 bootstrap 文件时若没注入 __file__，退回当前工作目录（已 chdir 到 m7a-src）。
+    _SRC_DIR = os.getcwd()
 
 # --------------------------------------------------------------------------
 # iOS 运行环境（必须在导入 March7thAssistant 任何模块前设置，config 单例会冻结路径）

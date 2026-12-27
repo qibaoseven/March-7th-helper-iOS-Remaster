@@ -204,6 +204,10 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
     private(set) var boundPort: UInt16 = 0
     private var lastControlActivity = CACurrentMediaTime()
     private var idleTimer: Timer?
+    private var videoWatchdogTimer: Timer?
+    private var lastVideoTime: Double = -1
+    private var videoStallTicks = 0
+    private var lastVideoHealth: [String: Any] = [:]
     private var savedBrightness: CGFloat?
     private var renderGone = false
     private var webContentCrashCount = 0
@@ -233,6 +237,11 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         wvConfig.allowsInlineMediaPlayback = true
         wvConfig.preferences.javaScriptCanOpenWindowsAutomatically = true
         wvConfig.defaultWebpagePreferences.preferredContentMode = .desktop
+        // 关键：iOS 默认会把后台/非活跃的 WKWebView 内容进程挂起或节流到约 1fps。
+        // 我们的保活链路（无声音频/画中画/粗定位）需要页面继续解码云游戏视频，因此关闭该调度限制。
+        if #available(iOS 17.0, *) {
+            wvConfig.preferences.inactiveSchedulingPolicy = .none
+        }
 
         let ucc = WKUserContentController()
         let bridgeSource = Self.loadBridgeSource()
@@ -322,6 +331,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         keepAlive.start(config: config)
         LaunchTrace.trace("host init: keepAlive.start done")
         beginIdleWatch()
+        beginVideoWatchdog()
         LaunchTrace.trace("IOSWebCloudHost.init: complete")
     }
 
@@ -363,6 +373,55 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         }
     }
 
+    private func beginVideoWatchdog() {
+        videoWatchdogTimer?.invalidate()
+        let t = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
+            Task { @MainActor in await self?.checkVideoHealth() }
+        }
+        RunLoop.main.add(t, forMode: .common)
+        videoWatchdogTimer = t
+    }
+
+    /// 每秒读取一次页面 <video> 的健康状态：暂停或 currentTime 连续 2 秒不前进时自动解冻。
+    /// 同时 evaluateJavaScript 本身也会唤醒被 iOS 节流的 WebContent 进程。
+    private func checkVideoHealth() async {
+        let script = """
+        (function(){
+          try {
+            var b = window.__m7aWebKitBridge;
+            if (!b || typeof b.streamHealth !== 'function') return JSON.stringify({ok:false, reason:'no_bridge'});
+            return JSON.stringify(b.streamHealth());
+          } catch (e) { return JSON.stringify({ok:false, error:String(e)}); }
+        })()
+        """
+        let health = await evalJS(script)
+        lastVideoHealth = health
+        guard (health["ok"] as? Bool) == true else { videoStallTicks = 0; return }
+        let paused = (health["paused"] as? Bool) ?? false
+        let nowTime = (health["currentTime"] as? NSNumber)?.doubleValue ?? 0
+        if paused {
+            videoStallTicks += 1
+            if videoStallTicks >= 2 {
+                NSLog("[m7a-ios-host] video paused at %.2fs, reviving", nowTime)
+                _ = await reviveVideoForBackground()
+                videoStallTicks = 0
+            }
+            lastVideoTime = nowTime
+            return
+        }
+        if lastVideoTime >= 0 && abs(nowTime - lastVideoTime) < 0.01 {
+            videoStallTicks += 1
+            if videoStallTicks >= 2 {
+                NSLog("[m7a-ios-host] video stalled at %.2fs, reviving", nowTime)
+                _ = await reviveVideoForBackground()
+                videoStallTicks = 0
+            }
+        } else {
+            videoStallTicks = 0
+        }
+        lastVideoTime = nowTime
+    }
+
     func applicationDidBecomeActive() {
         if debugViewEnabled {
             applyDebugPresentation()
@@ -373,19 +432,50 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         if config.silentAudioKeepAlive && !keepAlive.silentAudioPlaying {
             keepAlive.start(config: config)
         }
+        // 从后台回来时内联 <video> 可能处于「未暂停但冻结」状态，需要 pause→play 重新拉起解码。
+        kickVideoPlayback(after: 0.25)
     }
 
     func applicationWillResignActive() {
         NSLog("[m7a-ios-host] resign active")
         // 即将切后台：先把画中画拉起来（startPictureInPicture 只能在 App 仍处于活跃状态时调用）。
-        if config.pipKeepAlive && config.pipAutoStart && currentWindowMode == "stealth" {
+        // 不再限制 currentWindowMode：即使处于可见窗口/调试视图，后台保活与画中画进度同样需要。
+        if config.pipKeepAlive && config.pipAutoStart {
             _ = pip.start()
         }
     }
 
     func applicationDidEnterBackground() {
-        // 仅用于诊断：iOS 在进入后台后很快会挂起整个进程，没有 macOS 宿主的独立进程保活能力。
-        NSLog("[m7a-ios-host] backgrounded (renderGone=%@)", renderGone ? "true" : "false")
+        NSLog("[m7a-ios-host] backgrounded (renderGone=%@ pipActive=%@)", renderGone ? "true" : "false", pip.isActive ? "true" : "false")
+        kickVideoPlayback(after: 0.4)
+    }
+
+    // MARK: - 视频播放唤醒（后台/切回前台/调试视图）
+
+    /// 让页面主动唤醒云游戏 <video>：pause→play 可修复 WebKit 后台恢复后的「假播放但冻结」。
+    @discardableResult
+    func reviveVideoForBackground() async -> [String: Any] {
+        let script = """
+        (function(){
+          try {
+            var b = window.__m7aWebKitBridge;
+            if (!b) return JSON.stringify({ok:false, reason:'no_bridge'});
+            if (typeof b.reviveVideo === 'function') return JSON.stringify(b.reviveVideo());
+            if (typeof b.resumeVideoIfPaused === 'function') return JSON.stringify(b.resumeVideoIfPaused());
+            return JSON.stringify({ok:false, reason:'no_method'});
+          } catch (e) { return JSON.stringify({ok:false, error:String(e)}); }
+        })()
+        """
+        return await evalJS(script)
+    }
+
+    func kickVideoPlayback(after delay: Double = 0.0) {
+        Task { @MainActor in
+            if delay > 0 {
+                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+            }
+            _ = await self.reviveVideoForBackground()
+        }
     }
 
     // MARK: - Session file
@@ -498,6 +588,9 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         layoutWebContent()
         persistSessionFile()
         LaunchTrace.trace("applyNormalWindowMode(\(target)) complete frame=\(window.frame) bounds=\(rootVC.view.bounds)")
+        if target == "visible" || debugViewEnabled {
+            kickVideoPlayback(after: 0.2)
+        }
     }
 
     // MARK: - Debug View（把隐藏网页重新显示给用户）
@@ -544,6 +637,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         Task { @MainActor in
             _ = await self.evalJS("window.__m7aWebKitBridge && window.__m7aWebKitBridge.setBackgroundMute(false)")
         }
+        kickVideoPlayback(after: 0.2)
     }
 
     private func layoutWebContent() {
@@ -630,6 +724,10 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
             "pipActive": pip.isActive,
             "pipFeeding": pip.isFeeding,
             "pipPossible": pip.status()["possible"] ?? false,
+            "pipInfo": pip.status(),
+            "videoHealth": lastVideoHealth,
+            "videoStallTicks": videoStallTicks,
+            "appState": UIApplication.shared.applicationState.rawValue,
             "silentAudioKeepAlive": keepAlive.silentAudioPlaying,
             "locationKeepAlive": keepAlive.locationUpdatesRunning,
             "locationAuth": keepAlive.status()["locationAuth"] ?? "unknown",

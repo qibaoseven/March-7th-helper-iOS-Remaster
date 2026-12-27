@@ -261,7 +261,17 @@ final class AppEnvironment: ObservableObject {
             return
         }
         guard python.isReady else {
-            log("Python 运行时尚未就绪，请稍候重试", .warning)
+            log("Python 运行时尚未就绪（state=\(python.state)，正在等待初始化完成…）", .warning)
+            python.start { [weak self] in
+                Task { @MainActor in
+                    guard let self else { return }
+                    if self.python.isReady {
+                        self.start(selected)
+                    } else {
+                        self.log("Python 初始化失败：\(self.python.lastError.isEmpty ? "未知错误" : self.python.lastError)", .error)
+                    }
+                }
+            }
             return
         }
         running = true
