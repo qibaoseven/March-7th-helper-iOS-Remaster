@@ -137,6 +137,10 @@ if [ -f "$ROOT/ci/patches/m7a-ios.patch" ]; then
   echo "[prepare] applying March7thAssistant iOS patch (WKWebView host attach)"
   patch -p1 -d "$APP/Resources/m7a-src" --no-backup-if-mismatch < "$ROOT/ci/patches/m7a-ios.patch" || echo "[prepare] WARNING: m7a-ios.patch partially failed"
 fi
+if [ -f "$ROOT/ci/patches/m7a-ios-game-enter.patch" ]; then
+  echo "[prepare] applying March7thAssistant iOS patch (skip click_enter when already in game)"
+  patch -p1 -d "$APP/Resources/m7a-src" --no-backup-if-mismatch < "$ROOT/ci/patches/m7a-ios-game-enter.patch" || echo "[prepare] WARNING: m7a-ios-game-enter.patch partially failed"
+fi
 # iOS 版 rapidocr 兼容层（Swift Vision OCR 后端，替换 onnxruntime/OpenVINO/ncnn）
 if [ -d "$APP/Python/rapidocr_shim/rapidocr" ]; then
   echo "[prepare] installing rapidocr shim (Vision OCR backend)"

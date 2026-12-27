@@ -206,6 +206,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
     private var idleTimer: Timer?
     private var videoWatchdogTimer: Timer?
     private var lastVideoTime: Double = -1
+    private var lastVideoRVFC: Int = -1
     private var videoStallTicks = 0
     private var videoHealthInFlight = false
     private var lastVideoHealth: [String: Any] = [:]
@@ -403,6 +404,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         guard (health["ok"] as? Bool) == true else { videoStallTicks = 0; return }
         let paused = (health["paused"] as? Bool) ?? false
         let nowTime = (health["currentTime"] as? NSNumber)?.doubleValue ?? 0
+        let nowRVFC = (health["rvfcFrames"] as? NSNumber)?.intValue ?? -1
         if paused {
             videoStallTicks += 1
             if videoStallTicks >= 2 {
@@ -411,12 +413,18 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
                 videoStallTicks = 0
             }
             lastVideoTime = nowTime
+            lastVideoRVFC = nowRVFC
             return
         }
-        if lastVideoTime >= 0 && abs(nowTime - lastVideoTime) < 0.01 {
+        // 云游戏用的是实时流：MediaStream 的 currentTime 可能永远是 0，
+        // 但 rVFC 帧计数在前进。只看 currentTime 会把正常播放误判为卡死，
+        // 反而每 2 秒 pause→play 一次把流打断。两者都不动才算真的冻结。
+        let timeMoved = lastVideoTime < 0 || abs(nowTime - lastVideoTime) >= 0.01
+        let rvfcMoved = nowRVFC < 0 || lastVideoRVFC < 0 || nowRVFC != lastVideoRVFC
+        if lastVideoTime >= 0 && !timeMoved && !rvfcMoved {
             videoStallTicks += 1
             if videoStallTicks >= 2 {
-                NSLog("[m7a-ios-host] video stalled at %.2fs, reviving", nowTime)
+                NSLog("[m7a-ios-host] video stalled at %.2fs (rvfc=%d), reviving", nowTime, nowRVFC)
                 _ = await reviveVideoForBackground()
                 videoStallTicks = 0
             }
@@ -424,6 +432,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
             videoStallTicks = 0
         }
         lastVideoTime = nowTime
+        lastVideoRVFC = nowRVFC
     }
 
     func applicationDidBecomeActive() {

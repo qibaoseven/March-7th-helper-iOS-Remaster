@@ -1,0 +1,19 @@
+--- a/tasks/game/__init__.py	2026-12-27 20:10:56.674090631 +0800
++++ b/tasks/game/__init__.py	2026-12-27 20:10:56.751089587 +0800
+@@ -425,6 +425,16 @@
+         if getattr(cloud_game, "dismiss_web_overlays", lambda: False)():
+             time.sleep(0.5)
+ 
++        # 云游戏可能直接恢复到上次游玩的游戏画面，不显示「点击进入」；先识别已知游戏界面，
++        # 避免在 click_enter 模板上白等整个 start_game_timeout。
++        try:
++            if screen.get_current_screen(autotry=False, max_retries=1) and screen.current_screen not in (
++                    "click_enter", "start_game", "enter_cloud_game"):
++                log.info(f"已处于游戏画面（{screen.current_screen}），跳过点击进入")
++                return True
++        except (RuntimeError, OSError):
++            pass
++
+         def cloud_click_element(*args, **kwargs):
+             kwargs.setdefault("prefer_frame_screenshot", False)
+             return auto.click_element(*args, **kwargs)
