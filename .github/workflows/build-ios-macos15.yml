@@ -28,13 +28,6 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Race - cancel slower competing iOS build
-        continue-on-error: true
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 ci/race-cancel.sh build-ios-macos15.yml build-ios-linux.yml
-
       - name: Show toolchain
         run: |
           xcodebuild -version
@@ -74,6 +67,14 @@ jobs:
             OBJROOT="$PWD/build/obj" SYMROOT="$PWD/build/sym" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" \
             build 2>&1 | tee "../$LOG"
+
+      - name: Race - cancel slower competing build after success
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/race-cancel.sh build-ios-linux.yml
 
       - name: Prepare result
         if: always()

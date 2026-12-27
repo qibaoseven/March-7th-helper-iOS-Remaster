@@ -34,13 +34,6 @@ jobs:
           fetch-depth: 1
           lfs: true
 
-      - name: Race - cancel slower competing iOS build
-        continue-on-error: true
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 ci/race-cancel.sh build-ios-linux.yml build-ios-macos15.yml
-
       - name: Install host dependencies
         shell: bash
         run: |
@@ -122,6 +115,14 @@ jobs:
           "$XTOOL_BIN" --version
           cd ios-webview-host
           "$XTOOL_BIN" dev build --configuration release --ipa 2>&1 | tee "../$LOG"
+
+      - name: Race - cancel slower competing build after success
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/race-cancel.sh build-ios-macos15.yml
 
       - name: Prepare result
         if: always()
