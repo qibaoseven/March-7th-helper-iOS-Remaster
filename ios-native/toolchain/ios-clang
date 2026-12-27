@@ -1,0 +1,35 @@
+#!/bin/bash
+# iOS arm64 cross compiler wrapper for Linux + Nyxian iPhoneOS SDK + xtool's ld64.lld.
+# Works for configure/CMake compile-and-link tests and real builds.
+set -euo pipefail
+SDK="${IOS_SDK:-/home/user/.local/ios-sdk/sdk_extract/iPhoneOS26.5.sdk}"
+TC="${IOS_SWIFT_TC:-/home/user/.local/share/swiftly/toolchains/6.3.2/usr}"
+REAL_CLANG="${IOS_REAL_CLANG:-$TC/bin/clang}"
+LD="${IOS_LD:-/home/user/.config/swiftpm/swift-sdks/darwin.artifactbundle/toolset/bin/ld64.lld}"
+MIN_OS="${IOS_MIN_OS:-17.0}"
+SDK_VER="${IOS_SDK_VERSION:-26.5}"
+TC_LIB="${IOS_TOOLCHAIN_LIB:-$(cd "$(dirname "$0")" && pwd)/lib}"
+
+case "$(basename "$0")" in
+  *++|*cc++) REAL_CLANG="${IOS_REAL_CLANGXX:-${IOS_REAL_CLANG:-$TC/bin/clang++}}" ;;
+esac
+
+link=1
+for a in "$@"; do
+  case "$a" in
+    -c|-E|-S|-M|-MM|-fsyntax-only|--version|-v|--help|-dumpmachine|-dumpversion|-print-*) link=0 ;;
+  esac
+done
+
+args=(-target "arm64-apple-ios${MIN_OS}" -isysroot "$SDK")
+if [ "$link" = 1 ]; then
+  args+=(--ld-path="$LD" -L"$SDK/usr/lib" -L"$TC_LIB"
+    -Xlinker -arch -Xlinker arm64
+    -Xlinker -platform_version -Xlinker ios -Xlinker "$MIN_OS" -Xlinker "$SDK_VER"
+    -Xlinker -syslibroot -Xlinker "$SDK")
+fi
+if [ "$link" = 1 ]; then
+  exec "$REAL_CLANG" "${args[@]}" "$@" -lclang_rt.ios
+else
+  exec "$REAL_CLANG" "${args[@]}" "$@"
+fi

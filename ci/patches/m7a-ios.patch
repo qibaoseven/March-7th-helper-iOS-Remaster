@@ -1,0 +1,159 @@
+--- a/module/config/config.py	2026-12-27 13:37:53.655778897 +0800
++++ b/module/config/config.py	2026-12-27 13:37:57.105777716 +0800
+@@ -152,7 +152,7 @@
+ def default_config_overrides(platform_name=None, machine=None):
+     """按运行平台返回默认配置覆写（不修改跨平台模板文件，老配置显式值仍优先）。"""
+     plat = sys.platform if platform_name is None else platform_name
+-    if plat != "darwin":
++    if plat not in ("darwin", "ios"):
+         return {}
+     arch = (platform.machine() if machine is None else machine).lower()
+     if arch in ("arm64", "aarch64"):
+--- a/module/game/cloud_webkit.py	2026-12-27 13:37:53.826778838 +0800
++++ b/module/game/cloud_webkit.py	2026-12-27 13:37:57.108777715 +0800
+@@ -50,7 +50,7 @@
+ def is_webkit_supported_platform(platform_name: str | None = None, machine: str | None = None) -> bool:
+     """当前运行环境是否支持 macOS 系统内置 WebKit 云游戏浏览器。"""
+     plat = sys.platform if platform_name is None else platform_name
+-    if plat != "darwin":
++    if plat not in ("darwin", "ios"):
+         return False
+     arch = (platform.machine() if machine is None else machine).lower()
+     return arch in ("arm64", "aarch64", "")
+@@ -302,6 +302,9 @@
+ 
+     def _prune_dead_client(self) -> None:
+         """若持有的宿主进程已退出，回收子进程并清理失效客户端引用。"""
++        if sys.platform == "ios":
++            # iOS 版宿主是同一 App 进程内的 WKWebView 控制服务，不做子进程探测
++            return
+         proc = self._proc
+         if proc is not None:
+             if proc.poll() is not None:
+@@ -335,6 +338,8 @@
+ 
+     def is_running(self) -> bool:
+         """检查当前数据目录对应的 WebKit 云游戏宿主是否真正在运行。"""
++        if sys.platform == "ios":
++            return self.client is not None or self._try_attach_existing() is not None
+         self._prune_dead_client()
+         if self.client is not None:
+             pid = getattr(self.client, "pid", None)
+@@ -351,6 +356,8 @@
+ 
+     def get_m7a_hosts(self, headless: bool | None = None) -> list[psutil.Process]:
+         """查找属于当前数据目录的 m7a-webview-host 进程。"""
++        if sys.platform == "ios":
++            return []
+         self._prune_dead_client()
+         profile_key, _ = self._profile_ids()
+         expected_key_arg = f"--profile-key={profile_key}"
+@@ -413,6 +420,19 @@
+ 
+     def _try_attach_existing(self) -> tuple[WebKitHostClient, dict[str, Any]] | None:
+         """尝试附着已运行的同数据目录 WebKit 宿主进程。"""
++        if sys.platform == "ios":
++            port = os.environ.get("M7A_HOST_PORT")
++            token = os.environ.get("M7A_HOST_TOKEN")
++            if not port or not token:
++                return None
++            try:
++                client = WebKitHostClient(port=int(port), token=token, pid=os.getpid())
++                status = client.request_json("/status", timeout=3.0)
++                if status.get("ok") is True:
++                    return client, status
++            except Exception as exc:
++                self._log_debug(f"附着 iOS 内嵌 WebKit 宿主失败: {exc}")
++            return None
+         data = self._read_session_file()
+         if not data:
+             return None
+@@ -448,6 +468,10 @@
+ 
+     def close_all_m7a_hosts(self, headless: bool | None = None, *, stop_cloud_game: bool = True) -> list[psutil.Process]:
+         """关闭当前数据目录对应的 WebKit 宿主进程。"""
++        if sys.platform == "ios":
++            # 不关闭 App 自身的控制服务，只释放客户端引用
++            self.release_attached_client()
++            return []
+         closed: list[psutil.Process] = []
+         # 先尝试通过控制协议优雅退出（必要时先退房）
+         attached = self._try_attach_existing()
+@@ -495,6 +519,11 @@
+                 pass
+ 
+     def _spawn_host(self, *, headless: bool, preserve_existing: bool) -> tuple[WebKitHostClient, dict[str, Any]]:
++        if sys.platform == "ios":
++            attached = self._try_attach_existing()
++            if attached is None:
++                raise RuntimeError("iOS App 内嵌 WKWebView 宿主控制服务未就绪（请回到概览页等待宿主就绪）")
++            return attached
+         if not is_webkit_supported_platform():
+             raise RuntimeError("系统内置（WebKit）浏览器仅支持 Apple Silicon macOS，请改选集成浏览器、Chrome 或 Edge")
+ 
+@@ -863,6 +892,49 @@
+ 
+     def start_game_process(self, headless: bool | None = None, *, preserve_existing: bool = False) -> bool:
+         pause_ctl.checkpoint()
++        if sys.platform == "ios":
++            self.controller._preserve_browser_on_exit = preserve_existing
++            self.controller._ensure_exit_cleanup_registered()
++            try:
++                attached = self._try_attach_existing()
++                if attached is None:
++                    self._log_error("iOS 内嵌 WebKit 宿主未就绪，无法连接云游戏")
++                    return False
++                client, status = attached
++                self.client = client
++                self._current_headless = bool(status.get("headless", True))
++                self.controller._headless_override = self._current_headless
++                self._log_info("已连接到 App 内置 WKWebView 云游戏宿主")
++
++                # 与 macOS 宿主一致：等待登录页就绪、首启写入 localStorage、可选自动战斗检测
++                pause_ctl.checkpoint()
++                self._wait_game_page_loaded(timeout=self.LOGIN_PAGE_READY_TIMEOUT)
++                first_run = not (self._profile_dir() / ".initialized").is_file()
++                need_reload = False
++                if first_run or not getattr(self.cfg, "browser_persistent_enable", True):
++                    if self._load_initial_local_storage():
++                        need_reload = True
++                        try:
++                            self._profile_dir().mkdir(parents=True, exist_ok=True)
++                            (self._profile_dir() / ".initialized").write_text("1\n", encoding="utf-8")
++                        except OSError:
++                            pass
++                if game_option_enabled(self.cfg, "auto_battle_detect_enable"):
++                    if self.change_auto_battle(True):
++                        need_reload = True
++                if need_reload:
++                    pause_ctl.checkpoint()
++                    self._reload_and_wait(timeout=self.LOGIN_PAGE_READY_TIMEOUT)
++                self.controller._preserve_browser_on_exit = preserve_existing
++                return True
++            except RunStopRequested:
++                raise
++            except Exception as exc:
++                if preserve_existing:
++                    self.release_attached_client()
++                    raise
++                self._log_error(f"连接 iOS 内嵌 WKWebView 宿主失败：{exc}")
++                return False
+         self.controller._preserve_browser_on_exit = preserve_existing
+         try:
+             self.controller._headless_override = headless
+@@ -1782,10 +1854,11 @@
+                     client.request_json("/flush_cookies", timeout=3.0)
+                 except Exception:
+                     pass
+-                try:
+-                    client.request_json("/quit", {"stopGame": False}, timeout=3.0)
+-                except Exception:
+-                    pass
++                if sys.platform != "ios":
++                    try:
++                        client.request_json("/quit", {"stopGame": False}, timeout=3.0)
++                    except Exception:
++                        pass
+             finally:
+                 self.client = None
+                 self._current_headless = None

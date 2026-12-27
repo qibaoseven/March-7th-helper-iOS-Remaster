@@ -1,0 +1,6 @@
+#!/bin/bash
+# Host Python 3.15.2 wrapped to report the iOS arm64 target sysconfig (for Meson/NumPy/SciPy builds).
+SHIM_DIR="$(cd "$(dirname "$0")" && pwd)"
+export IOS_TARGET_PYTHON=1
+export PYTHONPATH="$SHIM_DIR${PYTHONPATH:+:$PYTHONPATH}"
+exec "${IOS_HOST_PYTHON:-/home/user/.local/venv-numpy/bin/python}" "$@"

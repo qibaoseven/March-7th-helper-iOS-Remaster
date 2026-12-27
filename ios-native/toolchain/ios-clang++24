@@ -1,0 +1,4 @@
+#!/bin/bash
+# iOS arm64 cross C++ compiler using the Clang 24.0.0 snapshot.
+export IOS_REAL_CLANGXX="${IOS_CLANG24XX:-/home/user/.local/llvm24-standalone/bin/clang++-24}"
+exec "$(dirname "$0")/ios-clang++" "$@"

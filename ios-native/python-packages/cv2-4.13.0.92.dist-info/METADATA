@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: opencv-python
+Version: 4.13.0.92
+Summary: cv2 compatibility layer for iOS (NumPy/SciPy/Pillow backend)

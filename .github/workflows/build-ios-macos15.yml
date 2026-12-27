@@ -1,0 +1,126 @@
+name: Build iOS App (macOS 15 native)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/trigger-ios-macos15.txt'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ios-app-macos15
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      LOG: app-build-macos.log
+      PROJ_DIR: ios-webview-host
+      TARGET: M7AWebViewHost
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Race - cancel slower competing iOS build
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/race-cancel.sh build-ios-macos15.yml build-ios-linux.yml
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          sw_vers
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen || (brew update && brew install xcodegen)
+          fi
+          xcodegen --version
+
+      - name: Prepare app inputs (CPython runtime + March7thAssistant sources)
+        run: |
+          bash ci/prepare-app-inputs.sh
+
+      - name: Generate Xcode project
+        run: |
+          cd "$PROJ_DIR"
+          xcodegen generate
+
+      - name: Build iOS app (Release, unsigned)
+        id: build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          cd "$PROJ_DIR"
+          xcodebuild \
+            -project M7AWebViewHost.xcodeproj \
+            -target M7AWebViewHost \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            OBJROOT="$PWD/build/obj" SYMROOT="$PWD/build/sym" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" \
+            build 2>&1 | tee "../$LOG"
+
+      - name: Prepare result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-out
+          if [ -f "$LOG" ]; then
+            gzip -9 -c "$LOG" > ci-out/build.log.gz || true
+            tail -300 "$LOG" > ci-out/tail.txt || true
+          fi
+          if [ "${{ steps.build.outcome }}" = "success" ]; then
+            APP="$(find "$PROJ_DIR/build/Release-iphoneos" -maxdepth 1 -type d -name '*.app' | head -n1)"
+            if [ -z "$APP" ]; then
+              echo "APP_NOT_FOUND" > ci-out/status.txt
+              bash ci/push-result.sh ci-output-ios-macos ci-out
+              exit 1
+            fi
+            # 嵌入动态 Python.framework（扩展 .so 依赖 @rpath/Python.framework/Python）
+            if [ -d "$PROJ_DIR/Vendor/python/Python.framework" ]; then
+              mkdir -p "$APP/Frameworks"
+              rm -rf "$APP/Frameworks/Python.framework"
+              cp -R "$PROJ_DIR/Vendor/python/Python.framework" "$APP/Frameworks/"
+            fi
+            otool -L "$APP/$(basename "$APP" .app)" 2>/dev/null >> ci-out/app-verify.txt || true
+            find "$APP/Frameworks" -maxdepth 2 -type f -exec file {} \; >> ci-out/app-verify.txt 2>/dev/null || true
+            rm -rf Payload
+            mkdir -p Payload
+            cp -R "$APP" Payload/
+            zip -qry -y ci-out/M7AWebViewHost.ipa Payload
+            rm -rf Payload
+            DSYM="${APP}.dSYM"
+            if [ -d "$DSYM" ]; then
+              zip -qry -y ci-out/M7AWebViewHost-dSYM.zip "$DSYM"
+            fi
+            file "$APP/$(basename "$APP" .app)" > ci-out/app-verify.txt || true
+            otool -arch arm64 -l "$APP/$(basename "$APP" .app)" 2>/dev/null | grep -E 'LC_BUILD_VERSION|platform|minos' -A3 >> ci-out/app-verify.txt || true
+            plutil -p "$APP/Info.plist" > ci-out/Info.txt || true
+            echo PASS > ci-out/status.txt
+          else
+            echo FAIL > ci-out/status.txt
+          fi
+          ls -lh ci-out > ci-out/listing.txt || true
+          bash ci/push-result.sh ci-output-ios-macos ci-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Fail job if build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Source this file to use the iOS cross toolchain: source toolchain/env.sh
+IOSNATIVE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export IOS_SDK="${IOS_SDK:-/home/user/.local/ios-sdk/sdk_extract/iPhoneOS26.5.sdk}"
+export IOS_SWIFT_TC="${IOS_SWIFT_TC:-/home/user/.local/share/swiftly/toolchains/6.3.2/usr}"
+export IOS_LD="${IOS_LD:-/home/user/.config/swiftpm/swift-sdks/darwin.artifactbundle/toolset/bin/ld64.lld}"
+export IOS_MIN_OS="${IOS_MIN_OS:-17.0}"
+export PATH="$IOSNATIVE/toolchain:$IOS_SWIFT_TC/bin:$PATH"
+export CC="$IOSNATIVE/toolchain/ios-clang"
+export CXX="$IOSNATIVE/toolchain/ios-clang++"
+export AR="$IOS_SWIFT_TC/bin/llvm-ar"
+export RANLIB="$IOS_SWIFT_TC/bin/llvm-ranlib"
+export CFLAGS="${CFLAGS:-} -O2 -fPIC"
+export CXXFLAGS="${CXXFLAGS:-} -O2 -fPIC"
+export LDFLAGS="${LDFLAGS:-} -L$IOS_SDK/usr/lib"
+export PREFIX="${PREFIX:-$IOSNATIVE/dist}"

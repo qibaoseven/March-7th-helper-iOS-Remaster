@@ -1,0 +1,4 @@
+#!/bin/bash
+# iOS arm64 cross compiler using the Clang 24.0.0 snapshot (Debian 24~++20261119).
+export IOS_REAL_CLANG="${IOS_CLANG24:-/home/user/.local/llvm24-standalone/bin/clang-24}"
+exec "$(dirname "$0")/ios-clang" "$@"

@@ -1,0 +1,166 @@
+name: Build iOS App (Linux xtool)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/trigger-ios-linux.txt'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ios-app-linux
+  cancel-in-progress: false
+
+env:
+  SWIFT_VERSION: 6.3.2
+  SWIFT_URL: https://download.swift.org/swift-6.3.2-release/ubuntu2404/swift-6.3.2-RELEASE/swift-6.3.2-RELEASE-ubuntu24.04.tar.gz
+  SWIFT_TC: /home/runner/swift-6.3.2
+  XTOOL_VERSION: 1.26.0
+  XTOOL_URL: https://github.com/xtool-org/xtool/releases/download/1.26.0/xtool-x86_64.AppImage
+  LOG: app-build-linux.log
+  APTLOG: apt-install.log
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: true
+
+      - name: Race - cancel slower competing iOS build
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/race-cancel.sh build-ios-linux.yml build-ios-macos15.yml
+
+      - name: Install host dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            for i in 1 2 3; do sudo apt-get update -qq && break || sleep 5; done
+            for p in unzip zip xz-utils patchelf file curl ca-certificates \
+                     libcurl4-openssl-dev libedit2 libsqlite3-0 libxml2 libxml2-dev \
+                     libz3-dev zlib1g-dev libpython3-dev libncurses6; do
+              ok=0
+              for i in 1 2 3; do
+                if sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$p"; then ok=1; break; else sleep 5; fi
+              done
+              [ "$ok" = 1 ] || echo "WARN apt failed: $p"
+            done
+            echo "--- ldconfig check ---"
+            ldconfig -p | grep -E 'libxml2\.so\.2|libncurses\.so\.6|libcurl\.so\.4|libedit\.so\.2|libsqlite3\.so\.0' || true
+            df -h / | tail -1
+          } 2>&1 | tee "$APTLOG"
+
+      - name: Restore Swift toolchain cache
+        id: swift-cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/swift-6.3.2
+          key: swift-6.3.2-ubuntu24.04-v1
+
+      - name: Download Swift 6.3.2 toolchain
+        if: steps.swift-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 -o /tmp/swift.tar.gz "$SWIFT_URL"
+          rm -rf "$SWIFT_TC"; mkdir -p "$SWIFT_TC"
+          tar -xzf /tmp/swift.tar.gz -C "$SWIFT_TC" --strip-components=1
+          rm -f /tmp/swift.tar.gz
+          "$SWIFT_TC/usr/bin/swift" --version
+
+      - name: Install xtool
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/xtool-app"
+          cd "$HOME/xtool-app"
+          curl -fSL --retry 3 -o xtool.AppImage "$XTOOL_URL"
+          chmod +x xtool.AppImage
+          ./xtool.AppImage --appimage-extract >/dev/null
+          rm -f xtool.AppImage
+          ls squashfs-root/usr/bin/xtool
+          echo "XTOOL_BIN=$HOME/xtool-app/squashfs-root/AppRun" >> "$GITHUB_ENV"
+
+      - name: Prepare cross toolchain (clang24 + ld64.lld)
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -c 'source ci/lib.sh; setup_toolchain'
+
+      - name: Assemble slim Darwin SDK bundle for xtool
+        run: |
+          set -euo pipefail
+          export XDG_CONFIG_HOME="$HOME/.config"
+          bash ci/setup-darwin-sdk.sh "$SWIFT_TC"
+          ls -la "$XDG_CONFIG_HOME/swiftpm/swift-sdks/darwin.artifactbundle"
+
+      - name: Prepare app inputs (CPython runtime + March7thAssistant sources)
+        run: |
+          bash ci/prepare-app-inputs.sh
+
+      - name: Build iOS app with xtool (Release, unsigned IPA)
+        id: build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          export XDG_CONFIG_HOME="$HOME/.config"
+          export PATH="$SWIFT_TC/usr/bin:$PATH"
+          export CC="$SWIFT_TC/usr/bin/clang"
+          export CXX="$SWIFT_TC/usr/bin/clang++"
+          "$SWIFT_TC/usr/bin/swift" --version
+          "$SWIFT_TC/usr/bin/clang" --version | head -1
+          "$XTOOL_BIN" --version
+          cd ios-webview-host
+          "$XTOOL_BIN" dev build --configuration release --ipa 2>&1 | tee "../$LOG"
+
+      - name: Prepare result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-out
+          FAILED=0
+          if [ -f "$LOG" ]; then
+            gzip -9 -c "$LOG" > ci-out/build.log.gz || true
+            tail -400 "$LOG" > ci-out/tail.txt || true
+          fi
+          if [ -f "$APTLOG" ]; then
+            cp "$APTLOG" ci-out/apt-install.log || true
+          fi
+          if [ "${{ steps.build.outcome }}" = "success" ]; then
+            IPA="$(find ios-webview-host -maxdepth 4 -name '*.ipa' | head -n1)"
+            if [ -z "$IPA" ]; then
+              echo "IPA_NOT_FOUND" > ci-out/status.txt
+              FAILED=1
+            else
+              cp "$IPA" ci-out/M7AWebViewHost.ipa
+              DSYM="$(find ios-webview-host/.build -maxdepth 5 -type d -name '*.dSYM' | head -n1)"
+              if [ -n "$DSYM" ]; then
+                zip -qry -y ci-out/M7AWebViewHost-dSYM.zip "$DSYM"
+              fi
+              echo "IPA=$IPA DSYM=${DSYM:-none}" > ci-out/artifacts.txt
+              unzip -l ci-out/M7AWebViewHost.ipa > ci-out/ipa-listing.txt || true
+              echo PASS > ci-out/status.txt
+            fi
+          else
+            echo FAIL > ci-out/status.txt
+          fi
+          ls -lh ci-out > ci-out/listing.txt || true
+          bash ci/push-result.sh ci-output-ios-linux ci-out
+          if [ "$FAILED" = 1 ]; then exit 1; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Fail job if build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1

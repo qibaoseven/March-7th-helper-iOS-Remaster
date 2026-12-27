@@ -1,0 +1,73 @@
+--- a/scipy/meson.build
++++ b/scipy/meson.build
+@@ -268,6 +268,11 @@
+   r = run_command('xcrun', '-sdk', 'macosx', '--show-sdk-version', check: true)
+   sdkVersion = r.stdout().strip()
+   macOS13_3_or_later = sdkVersion.version_compare('>=13.3')
++elif host_machine.system() == 'ios'
++  # iOS 17+ ships the new Accelerate LAPACK (ACCELERATE_NEW_LAPACK) and has
++  # Accelerate.framework in the SDK; Meson's AccelerateSystemDependency
++  # handles the iOS >=13.0 path in its own check.
++  macOS13_3_or_later = true
+ endif
+ 
+ _args_blas_lp64 = []
+@@ -295,6 +300,9 @@
+     # so try that too to make the fallback detection with CMake work
+     blas = dependency(['openblas', 'OpenBLAS'])
+   endif
++elif blas_name == 'accelerate' and host_machine.system() == 'ios'
++  # iOS cross-build: resolve Accelerate.framework via pkg-config
++  blas = dependency('apple_accel')
+ else
+   # Detect the BLAS library specified by the user with `-Dblas`
+   blas = dependency(blas_name)
+@@ -355,7 +363,7 @@
+ endif
+ 
+ # LAPACK detection
+-if 'mkl' in blas.name() or blas.name().to_lower() == 'accelerate' or blas_name == 'scipy-openblas'
++if 'mkl' in blas.name() or blas.name().to_lower() in ['accelerate', 'apple_accel'] or blas_name == 'scipy-openblas'
+   # For these libraries we already know that they contain LAPACK
+   lapack = blas
+ elif lapack_name == 'openblas'
+--- a/scipy/_build_utils/src/scipy_blas_defines.h
++++ b/scipy/_build_utils/src/scipy_blas_defines.h
+@@ -16,9 +16,19 @@
+ 
+ 
+ #ifdef ACCELERATE_NEW_LAPACK
+-    #if __MAC_OS_X_VERSION_MAX_ALLOWED < 130300
++    #if defined(__IPHONE_OS_VERSION_MAX_ALLOWED)
++        /* iOS: new Accelerate LAPACK is available from iOS 16.4 SDK */
++        #if __IPHONE_OS_VERSION_MAX_ALLOWED < 160400
++            #error "Accelerate support is only available with iOS 16.4 SDK or later"
++        #else
++            #define SCIPY_ACCELERATE_NEW_LAPACK_OK 1
++        #endif
++    #elif __MAC_OS_X_VERSION_MAX_ALLOWED < 130300
+         #error "Accelerate support is only available with macOS 13.3 SDK or later"
+     #else
++        #define SCIPY_ACCELERATE_NEW_LAPACK_OK 1
++    #endif
++    #ifdef SCIPY_ACCELERATE_NEW_LAPACK_OK
+         /* New Accelerate suffix is always $NEWLAPACK or $NEWLAPACK$ILP64 (no underscore appended) */
+         #ifdef HAVE_BLAS_ILP64
+             #define BLAS_SYMBOL_SUFFIX $NEWLAPACK$ILP64
+--- a/scipy/sparse/linalg/_dsolve/scipy_slu_blas_config.h
++++ b/scipy/sparse/linalg/_dsolve/scipy_slu_blas_config.h
+@@ -19,11 +19,9 @@
+ #define BLAS_FORTRAN_SUFFIX _
+ #endif
+ 
+-/* Accelerate doesn't use an underscore as suffix, so fix that up here */
+-#ifdef ACCELERATE_NEW_LAPACK
+-#undef BLAS_FORTRAN_SUFFIX
+-#define BLAS_FORTRAN_SUFFIX
+-#endif
++/* iOS Accelerate still exports legacy underscore-suffixed BLAS entry points;
++ * SuperLU declares those legacy prototypes even when ACCELERATE_NEW_LAPACK
++ * is defined for SciPy's own wrappers, so keep BLAS_FORTRAN_SUFFIX as '_'. */
+ 
+ #define SLU_CONCAT4(a,b,c,d) a ## b ## c ## d
+ #define SLU_EXPAND4(a,b,c,d) SLU_CONCAT4(a,b,c,d)

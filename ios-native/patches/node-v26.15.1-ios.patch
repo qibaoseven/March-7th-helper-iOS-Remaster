@@ -1,0 +1,181 @@
+--- a/node.gypi
++++ b/node.gypi
+@@ -272,7 +272,7 @@
+       'defines': [ 'NODE_BUNDLED_ZSTD' ],
+     }],
+ 
+-    [ 'OS=="mac"', {
++    [ 'OS=="mac" or OS=="ios"', {
+       # linking Corefoundation is needed since certain macOS debugging tools
+       # like Instruments require it for some features. Security is needed for
+       # --use-system-ca.
+--- a/common.gypi
++++ b/common.gypi
+@@ -202,7 +202,7 @@
+             }],
+           ],
+         },
+-        'cflags': [ '-O3' ],
++        'cflags': [ '-O1' ],
+         'conditions': [
+           ['enable_lto=="true"', {
+             'cflags': ['<(lto)'],
+@@ -595,6 +595,22 @@
+           'NOMINMAX',
+         ],
+       }],
++      ['OS=="ios"', {
++        'cflags': [
++          '-pthread',
++          '-Wall',
++          '-Wextra',
++          '-Wno-unused-parameter',
++          '-fno-strict-aliasing',
++        ],
++        'cflags_cc': [
++          '-fno-rtti',
++          '-fno-exceptions',
++          '-fno-strict-aliasing',
++          '-std=gnu++20',
++        ],
++        'defines': ['__STDC_FORMAT_MACROS', '_DARWIN_USE_64_BIT_INODE=1'],
++      }],
+       [ 'OS in "linux freebsd openbsd solaris aix os400 openharmony zos"', {
+         'cflags': [ '-pthread' ],
+         'ldflags': [ '-pthread' ],
+--- a/tools/v8_gypfiles/v8.gyp
++++ b/tools/v8_gypfiles/v8.gyp
+@@ -1531,7 +1531,7 @@
+             }],
+           ],
+         }],
+-        ['OS=="linux" or OS=="openharmony"', {
++        ['OS=="linux" or OS=="openharmony" or (_toolset=="host" and host_os=="linux")', {
+           'sources': [
+             '<(V8_ROOT)/src/base/debug/stack_trace_posix.cc',
+             '<(V8_ROOT)/src/base/platform/platform-linux.cc',
+@@ -1605,7 +1605,7 @@
+             '<(V8_ROOT)/src/base/platform/platform-darwin.cc',
+           ]
+         }],
+-        ['OS == "ios"', {
++        ['OS == "ios" and _toolset=="target"', {
+           'sources': [
+             '<(V8_ROOT)/src/base/debug/stack_trace_posix.cc',
+             '<(V8_ROOT)/src/base/platform/platform-darwin.cc',
+--- a/tools/v8_gypfiles/features.gypi
++++ b/tools/v8_gypfiles/features.gypi
+@@ -136,7 +136,7 @@
+     'v8_enable_fast_mksnapshot%': 0,
+ 
+     # Enable using multiple threads to build builtins in mksnapshot.
+-    'v8_enable_concurrent_mksnapshot%': 1,
++    'v8_enable_concurrent_mksnapshot%': 0,
+ 
+     # Enable the registration of unwinding info for Windows/x64 and ARM64.
+     'v8_win64_unwinding_info%': 1,
+@@ -288,7 +288,7 @@
+ 
+     # Enable Sparkplug
+     # Sets -DV8_ENABLE_SPARKPLUG.
+-    'v8_enable_sparkplug%': 1,
++    'v8_enable_sparkplug%': 0,
+ 
+     # Whether custom embedder snapshots may extend (= allocate new objects in)
+     # ReadOnlySpace.
+@@ -319,7 +319,7 @@
+ 
+     # Enable the Turbofan compiler.
+     # Sets -dV8_ENABLE_TURBOFAN
+-    'v8_enable_turbofan%': 1,
++    'v8_enable_turbofan%': 0,
+ 
+     # Enable the Maglev compiler.
+     # Sets -dV8_ENABLE_MAGLEV
+--- a/deps/v8/src/objects/map.h
++++ b/deps/v8/src/objects/map.h
+@@ -739,8 +739,10 @@
+   // (i.e. the canonical RTT for their static type) here, for fast access
+   // from type checks in generated code.
+   DECL_ACCESSORS(immediate_supertype_map, Tagged<Map>)
++#endif  // V8_ENABLE_WEBASSEMBLY
++  // Keep the offset constant available even when WebAssembly is disabled;
++  // V8's postmortem metadata generator unconditionally references it.
+   static constexpr int kImmediateSupertypeOffset = kDependentCodeOffset;
+-#endif  // V8_ENABLE_WEBASSEMBLY
+ 
+   // [prototype_validity_cell]: Cell containing the validity bit for prototype
+   // chains or Tagged<Smi>(0) if uninitialized.
+--- a/deps/uv/uv.gyp
++++ b/deps/uv/uv.gyp
+@@ -269,7 +269,7 @@
+             '-fno-strict-aliasing',
+           ],
+         }],
+-        [ 'OS in "mac ios"', {
++        [ 'OS=="mac" or (OS=="ios" and _toolset=="target")', {
+           'sources': [
+             '<@(uv_sources_apple)',
+           ],
+@@ -278,7 +278,7 @@
+             '_DARWIN_UNLIMITED_SELECT=1',
+           ]
+         }],
+-        [ 'OS=="linux" or OS=="openharmony"', {
++        [ 'OS=="linux" or OS=="openharmony" or (OS=="ios" and _toolset=="host" and host_os=="linux")', {
+           'defines': [ '_GNU_SOURCE' ],
+           'sources': [
+             '<@(uv_sources_linux)',
+@@ -391,7 +391,7 @@
+             'src/unix/bsd-proctitle.c'
+           ],
+         }],
+-        [ 'OS in "ios mac freebsd dragonflybsd openbsd netbsd".split()', {
++        [ 'OS in "mac freebsd dragonflybsd openbsd netbsd".split() or (OS=="ios" and _toolset=="target")', {
+           'sources': [
+             '<@(uv_sources_bsd_common)',
+           ],
+--- a/tools/v8_gypfiles/v8.gyp
++++ b/tools/v8_gypfiles/v8.gyp
+@@ -981,12 +981,11 @@
+         'v8_libbase',
+         'v8_shared_internal_headers',
+         'v8_pch',
++        'v8_compiler_sources',
+       ],
+       'conditions': [
+-        ['v8_enable_turbofan==1', {
+-          'dependencies': ['v8_compiler_sources'],
+-        }, {
+-          'sources': ['<(V8_ROOT)/src/compiler/turbofan-disabled.cc'],
++        ['node_shared_abseil=="false"', {
++          'dependencies': ['abseil.gyp:abseil'],
+         }],
+       ],
+     },  # v8_compiler_for_mksnapshot_source_set
+--- a/tools/v8_gypfiles/v8.gyp
++++ b/tools/v8_gypfiles/v8.gyp
+@@ -955,6 +955,11 @@
+               '<!@pymod_do_main(GN-scraper "<(V8_ROOT)/BUILD.gn"  "v8_compiler_sources =.*?v8_current_cpu == \\"loong64\\".*?v8_compiler_sources \\+= ")',
+             ],
+           }],
++          ['v8_enable_maglev==0', {
++            'sources': [
++              '<!@pymod_do_main(GN-scraper "<(V8_ROOT)/BUILD.gn"  "v8_compiler_sources =.*?!v8_enable_maglev.*?v8_compiler_sources \\+= ")',
++            ],
++          }],
+           ['v8_enable_webassembly==1', {
+             'sources': [
+               '<!@pymod_do_main(GN-scraper "<(V8_ROOT)/BUILD.gn"  "v8_compiler_sources =.*?v8_enable_webassembly.*?v8_compiler_sources \\+= ")',
+--- a/deps/cares/config/darwin/ares_config.h
++++ b/deps/cares/config/darwin/ares_config.h
+@@ -329,7 +329,8 @@
+ #define HAVE_SYS_PARAM_H 1
+ 
+ /* Define to 1 if you have the <sys/random.h> header file. */
+-#define HAVE_SYS_RANDOM_H 1
++/* The iOS SDK does not ship <sys/random.h>; c-ares uses arc4random_buf on Darwin. */
++/* #undef HAVE_SYS_RANDOM_H */
+ 
+ /* Define to 1 if you have the <sys/select.h> header file. */
+ #define HAVE_SYS_SELECT_H 1

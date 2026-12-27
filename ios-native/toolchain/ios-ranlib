@@ -1,0 +1,6 @@
+#!/bin/bash
+if [ -n "${IOS_LLVM_RANLIB:-}" ]; then exec "$IOS_LLVM_RANLIB" "$@"; fi
+if command -v llvm-ranlib >/dev/null 2>&1; then exec llvm-ranlib "$@"; fi
+if [ -x /usr/lib/llvm-21/bin/llvm-ranlib ]; then exec /usr/lib/llvm-21/bin/llvm-ranlib "$@"; fi
+exec /home/user/.local/share/swiftly/toolchains/6.3.2/usr/bin/llvm-ranlib "$@"
+exec /usr/bin/ranlib "$@"
