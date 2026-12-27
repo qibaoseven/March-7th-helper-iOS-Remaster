@@ -1,1 +1,1 @@
-2026-12-27T10:48:34Z GIL deadlock fix
+2026-12-27T12:12:46Z game enter + rvfc stall fix
