@@ -26,6 +26,9 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     private(set) var feedCount = 0
     private(set) var emptyFrameCount = 0
     private(set) var lastFrameAt: Date?
+    private var lastRVFC = -1
+    private var staleRVFCTicks = 0
+    private var lastStallRevive = Date.distantPast
     var autoStartEnabled = false
 
     init(host: IOSWebCloudHost) {
