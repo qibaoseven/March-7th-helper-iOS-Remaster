@@ -1,0 +1,300 @@
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, AppEnvironment.swift, BackgroundKeepAlive.swift, CloudWebHost.swift, HostConfig.swift, LaunchTrace.swift, LocalControlServer.swift, M7AApp.swift, M7APages.swift, PipBroadcaster.swift, PythonRuntime.swift, SceneDelegate.swift, VisionOCR.swift, GeneratedAssetSymbols.swift (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+
+SwiftDriver\ Compilation\ Requirements M7AWebViewHost normal arm64 com.apple.xcode.tools.swift.compiler (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name M7AWebViewHost -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos -F /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost-generated-files.hmap -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost-own-target-headers.hmap -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost-project-headers.hmap -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/include -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/PyBridge/include -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Vendor/python/include/python3.15 -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost-Swift.h -import-objc-header /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/M7AWebViewHost/M7AWebViewHost-Bridging-Header.h -pch-output-dir /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/SharedPrecompiledHeaders -working-directory /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/DerivedSources/M7AWebViewHost-Swift.h /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost-Swift.h (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost-Swift.h -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/DerivedSources/M7AWebViewHost-Swift.h
+
+Copy /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftmodule (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftmodule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftdoc (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftdoc /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.abi.json (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.abi.json /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftsourceinfo (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftsourceinfo /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+ScanDependencies /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/PyBridge/PyBridge.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    
+    Using response file: /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.d --serialize-diagnostics /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.dia -c /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/PyBridge/PyBridge.c -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.o
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdarg-2RZIRCCSFTG2DJ1QJJMCQ3005.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdarg-2RZIRCCSFTG2DJ1QJJMCQ3005.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/TargetConditionals-3KGCH6GY0RIBNFZC6PVZ3VUD5.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/TargetConditionals-3KGCH6GY0RIBNFZC6PVZ3VUD5.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_float-71NW5HHM9WRDGOM7BVT7UD4FY.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_float-71NW5HHM9WRDGOM7BVT7UD4FY.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_iso646-3UCH35ELGEHPML0PR8NERHI3R.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_iso646-3UCH35ELGEHPML0PR8NERHI3R.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stddef-2TT9FISAASWY8KD94FENXBDVH.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stddef-2TT9FISAASWY8KD94FENXBDVH.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_fenv-7P2DFUM2G26N4IV2OSVOPOTQN.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_fenv-7P2DFUM2G26N4IV2OSVOPOTQN.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdbool-DRQILRFSAVN8XZBZJKZ7GECT1.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdbool-DRQILRFSAVN8XZBZJKZ7GECT1.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/ptrcheck-ESLY6N0YMR2GCE0Z5SQ5VQNJM.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/ptrcheck-ESLY6N0YMR2GCE0Z5SQ5VQNJM.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/os_availability_internal-7JYHWSVD1RTKOQ5ASU8L53R3W.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/os_availability_internal-7JYHWSVD1RTKOQ5ASU8L53R3W.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_float-220BCV2HUTLJRO71TNH5A59TB.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_float-220BCV2HUTLJRO71TNH5A59TB.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/os_availability-1PE63JVBAARW4W14OABONHO83.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/os_availability-1PE63JVBAARW4W14OABONHO83.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/DarwinFoundation-812GR8WJBNTIQOWQLOARHC0X9.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/DarwinFoundation-812GR8WJBNTIQOWQLOARHC0X9.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_setjmp-3Y15NHR7TEUIAH34K5KG4TN8C.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_setjmp-3Y15NHR7TEUIAH34K5KG4TN8C.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_complex-A0R7RT86XGBN6TVSJAIFRCHOC.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_complex-A0R7RT86XGBN6TVSJAIFRCHOC.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_strings-DUVRTV3YK0JF1HR4XQXW0P52N.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_strings-DUVRTV3YK0JF1HR4XQXW0P52N.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/uuid-E3HNDDCSP7DB0O22WLOJJ36Y0.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/uuid-E3HNDDCSP7DB0O22WLOJJ36Y0.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/alloca-AV818CXNZJM25O4LHKLKKG3S2.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/alloca-AV818CXNZJM25O4LHKLKKG3S2.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_math-4BCK2ILQHF4TCBCO2L44GRNQQ.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_math-4BCK2ILQHF4TCBCO2L44GRNQQ.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/netinet_in-4AWS97EWWNOIK0JM9CNDM6UZC.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/netinet_in-4AWS97EWWNOIK0JM9CNDM6UZC.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_locale-BTD61LL42N33WPCGKM45AGIQC.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_locale-BTD61LL42N33WPCGKM45AGIQC.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdint-4VDOZ5BFLCWZO3XNHMLASTY0W.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdint-4VDOZ5BFLCWZO3XNHMLASTY0W.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_tgmath-2GLNWSKX6N6A6MAZZ4XD4F8UC.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_tgmath-2GLNWSKX6N6A6MAZZ4XD4F8UC.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/mach-EQ9G5AG51SHMEQN7RVZNGFEFQ.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/mach-EQ9G5AG51SHMEQN7RVZNGFEFQ.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/runetype-CJDOFMHT9YVXYVDMWW5AJ2EFC.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/runetype-CJDOFMHT9YVXYVDMWW5AJ2EFC.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdint-CUJVHI8VH9M4DPE1R36R48ICK.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdint-CUJVHI8VH9M4DPE1R36R48ICK.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_sys_select-D3OIPSF6WZ8680Y0OU22BN99L.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_sys_select-D3OIPSF6WZ8680Y0OU22BN99L.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_tgmath-5QGXZRFLGM3MZEY21WU4GOS8Y.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_tgmath-5QGXZRFLGM3MZEY21WU4GOS8Y.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_errno-4O4PGRYG1X6Q465CSZE0OFET9.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_errno-4O4PGRYG1X6Q465CSZE0OFET9.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_inttypes-2AI9OMEGHUICXB65CWLDAVRLZ.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_inttypes-2AI9OMEGHUICXB65CWLDAVRLZ.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdatomic-4CS33Q7FPRWFWV62649Z8ELOJ.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_stdatomic-4CS33Q7FPRWFWV62649Z8ELOJ.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_limits-AZZG5KBQZRO60AOS9HS0D91AJ.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_limits-AZZG5KBQZRO60AOS9HS0D91AJ.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_time-6SI6EHTM46V2V22PQ1UU6BMQR.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_time-6SI6EHTM46V2V22PQ1UU6BMQR.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_inttypes-B6EQLJ773N3K489C46WTXQWFN.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_inttypes-B6EQLJ773N3K489C46WTXQWFN.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_limits-ANIPQSRPJWJ9TZL7WSEP1WL42.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_Builtin_limits-ANIPQSRPJWJ9TZL7WSEP1WL42.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_assert-9CTLGCR9SACAP9OA6JDYK61BN.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_assert-9CTLGCR9SACAP9OA6JDYK61BN.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/xlocale-C7UFEAU51WB3AEOVVVIUQ5CX0.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/xlocale-C7UFEAU51WB3AEOVVVIUQ5CX0.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_useconds_t-DPJINC7UR7YEZQIZBITZFTDJ3.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_useconds_t-DPJINC7UR7YEZQIZBITZFTDJ3.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_ctype-DKNN5YV9GYTCFLXCUGWXBLM0X.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_ctype-DKNN5YV9GYTCFLXCUGWXBLM0X.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_types-8IOR46Z3QR49BC27IQHIW2QYL.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_types-8IOR46Z3QR49BC27IQHIW2QYL.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/__wctype-24RDSXLP2D1NUQZPKUL6ESKNY.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/__wctype-24RDSXLP2D1NUQZPKUL6ESKNY.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_time-CUNVB456VSYUDSEGKXO8AY649.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_time-CUNVB456VSYUDSEGKXO8AY649.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_signal-1ASZO7Z45YQ9KEI2PB5TSZD5X.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_signal-1ASZO7Z45YQ9KEI2PB5TSZD5X.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/nl_types-11VNJD8D4J60N8Q6I7756RQOP.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/nl_types-11VNJD8D4J60N8Q6I7756RQOP.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_wctype-1U27HOLNTUY58YJXQKLZ25GLI.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_wctype-1U27HOLNTUY58YJXQKLZ25GLI.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/gethostuuid-CNYYJJGG3V5AVBZ3KJ9VG0W6L.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/gethostuuid-CNYYJJGG3V5AVBZ3KJ9VG0W6L.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_select-DOBFG2E93KYNBOZ9BWTTT05LH.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_select-DOBFG2E93KYNBOZ9BWTTT05LH.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/pthread-G8F9U63AXJ822Z2RE8HTN2YH.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/pthread-G8F9U63AXJ822Z2RE8HTN2YH.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_string-513539DW2WKW2KEGUM39MU41V.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_string-513539DW2WKW2KEGUM39MU41V.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_resource-5ZWPOTLQVVG8W3I399JRFD5W1.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_resource-5ZWPOTLQVVG8W3I399JRFD5W1.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdio-31W79JQ08LZ21XDD2DCOHBD00.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdio-31W79JQ08LZ21XDD2DCOHBD00.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_wait-3SZCNELJLCUK5LSKAIJ1QWUAM.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/sys_wait-3SZCNELJLCUK5LSKAIJ1QWUAM.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/unistd-DBLFUGVP8VFEIQIZKXMSLEBV2.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/unistd-DBLFUGVP8VFEIQIZKXMSLEBV2.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_wchar-8JQ8FIR1CVU49MLNN91GMLCG7.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_wchar-8JQ8FIR1CVU49MLNN91GMLCG7.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdlib-CGJ113CMZVTB1YJZ8PBUTYMY7.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/_stdlib-CGJ113CMZVTB1YJZ8PBUTYMY7.scan
+
+PrecompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/Darwin-4KG4TBL9PYRDOYWALFI9PDVHS.scan
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-precompileModule /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/ExplicitPrecompiledModules/Darwin-4KG4TBL9PYRDOYWALFI9PDVHS.scan
+
+CompileC /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/PyBridge/PyBridge.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    
+    Using response file: /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.d --serialize-diagnostics /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.dia -c /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Sources/PyBridge/PyBridge.c -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/PyBridge.o
+
+Ld /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost normal (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos -F/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos -filelist /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.swiftmodule -F/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Vendor/python -framework Python -lz -lexpat -lsqlite3 -lbz2 -llzma -liconv -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost
+
+CopySwiftLibs /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost --scan-folder /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/Frameworks --scan-folder /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/PlugIns --scan-folder /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/SystemExtensions --scan-folder /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name M7AWebViewHost --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier top.m7a.M7AWebViewHost --output /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost --dependency-file /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost_dependency_info.dat --stringsdata-file /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.SwiftFileList --metadata-file-list /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/Objects-normal/arm64/M7AWebViewHost.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 14:13:27.984 appintentsmetadataprocessor[2494:11062] Starting appintentsmetadataprocessor export
+2026-12-27 14:13:27.987 appintentsmetadataprocessor[2494:11062] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app.dSYM /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost -o /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app.dSYM
+
+AppIntentsSSUTraining (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/Info.plist --temp-dir-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/ssu --bundle-id top.m7a.M7AWebViewHost --product-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app --extracted-metadata-path /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app/Metadata.appintents --metadata-file-list /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/obj/M7AWebViewHost.build/Release-iphoneos/M7AWebViewHost.build/M7AWebViewHost.DependencyMetadataFileList --archive-ssu-assets
+2026-12-27 14:13:28.035 appintentsnltrainingprocessor[2498:11072] Parsing options for appintentsnltrainingprocessor
+2026-12-27 14:13:28.036 appintentsnltrainingprocessor[2498:11072] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-RegisterExecutionPolicyException /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app
+
+Validate /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    builtin-validationUtility /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+
+Touch /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app (in target 'M7AWebViewHost' from project 'M7AWebViewHost')
+    cd /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+    /usr/bin/touch -c /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/build/Release-iphoneos/M7AWebViewHost.app
+
+** BUILD SUCCEEDED **
+

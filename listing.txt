@@ -1,0 +1,9 @@
+total 201240
+-rw-r--r--  1 runner  staff   212B Dec 27 14:13 app-verify.txt
+-rw-r--r--  1 runner  staff   8.6K Dec 27 14:13 build.log.gz
+-rw-r--r--  1 runner  staff   2.0K Dec 27 14:13 Info.txt
+-rw-r--r--  1 runner  staff     0B Dec 27 14:13 listing.txt
+-rw-r--r--  1 runner  staff   1.4M Dec 27 14:13 M7AWebViewHost-dSYM.zip
+-rw-r--r--  1 runner  staff    92M Dec 27 14:13 M7AWebViewHost.ipa
+-rw-r--r--  1 runner  staff     5B Dec 27 14:13 status.txt
+-rw-r--r--  1 runner  staff    56K Dec 27 14:13 tail.txt
