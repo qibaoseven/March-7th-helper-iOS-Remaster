@@ -69,7 +69,11 @@ struct M7ARootView: View {
         }
         .tint(Theme.pink)
         .onChange(of: scenePhase) { _, newPhase in
-            if newPhase == .active { env.bringMainWindowToFront() }
+            if newPhase == .active {
+                env.bringMainWindowToFront()
+                env.refreshStatus()
+                env.probePage()
+            }
         }
     }
 }

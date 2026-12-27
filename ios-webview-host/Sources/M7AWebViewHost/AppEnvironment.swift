@@ -183,9 +183,15 @@ final class AppEnvironment: ObservableObject {
             guard let self else { return }
             if let r = try? await self.hostRequest(path: "/eval", body: ["script": script], timeout: 15) {
                 var parsed: [String: Any] = r
-                if let s = r["result"] as? String, let d = s.data(using: .utf8),
+                if let inner = r["result"] as? [String: Any] {
+                    // 宿主 evalJS 已把 JSON 字符串解析成对象：{ok, result:{title,url,entry}}
+                    parsed = inner
+                } else if let s = r["result"] as? String, let d = s.data(using: .utf8),
                    let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
                     parsed = o
+                }
+                if let err = r["error"] as? String {
+                    parsed["error"] = err
                 }
                 self.pageProbe = parsed
                 self.probeDate = Date()
