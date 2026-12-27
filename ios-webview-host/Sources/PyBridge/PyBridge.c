@@ -69,9 +69,29 @@ int m7a_py_init(const char* home, const char* searchPaths, const char* bootstrap
     if (Py_IsInitialized()) return 0;
 
     PyStatus status;
+
+    // 先做隔离预初始化：不读取环境变量、不改 LC_CTYPE，避免 iOS 后台线程上
+    // setlocale/环境探测带来的不确定性。
+    m7a_trace("PyPreConfig_InitIsolatedConfig begin");
+    PyPreConfig preconfig;
+    PyPreConfig_InitIsolatedConfig(&preconfig);
+    m7a_trace("calling Py_PreInitialize");
+    status = Py_PreInitialize(&preconfig);
+    m7a_trace("Py_PreInitialize returned");
+    if (PyStatus_Exception(status)) {
+        if (status.err_msg) {
+            m7a_set_error(status.err_msg);
+            m7a_trace(status.err_msg);
+        } else {
+            m7a_set_error("Py_PreInitialize failed");
+        }
+        return -1;
+    }
+
+    m7a_trace("PyConfig_InitIsolatedConfig begin");
     PyConfig config;
-    PyConfig_InitPythonConfig(&config);
-    m7a_trace("PyConfig_InitPythonConfig done");
+    PyConfig_InitIsolatedConfig(&config);
+    m7a_trace("PyConfig_InitIsolatedConfig done");
 
     config.isolated = 1;
     config.use_environment = 0;
@@ -82,10 +102,14 @@ int m7a_py_init(const char* home, const char* searchPaths, const char* bootstrap
     config.user_site_directory = 0;
 
     if (home && *home) {
+        m7a_trace("PyConfig_SetBytesString(home) begin");
         status = PyConfig_SetBytesString(&config, &config.home, home);
+        m7a_trace("PyConfig_SetBytesString(home) done");
         if (PyStatus_Exception(status)) goto fail;
     }
+    m7a_trace("PyConfig_SetBytesString(program_name) begin");
     status = PyConfig_SetBytesString(&config, &config.program_name, "python3");
+    m7a_trace("PyConfig_SetBytesString(program_name) done");
     if (PyStatus_Exception(status)) goto fail;
 
     config.module_search_paths_set = 1;
@@ -99,17 +123,22 @@ int m7a_py_init(const char* home, const char* searchPaths, const char* bootstrap
         char* save = NULL;
         for (char* item = strtok_r(copy, ":", &save); item; item = strtok_r(NULL, ":", &save)) {
             if (!*item) continue;
-            PyObject* w = PyUnicode_DecodeFSDefault(item);
-            if (!w) continue;
-            wchar_t* ws = PyUnicode_AsWideCharString(w, NULL);
-            Py_DECREF(w);
+            // 关键：Py_InitializeFromConfig 之前绝不能调用 PyUnicode_* 等需要
+            // 已初始化解释器/线程状态的 Python C API（否则 iOS 上会直接 SIGSEGV）。
+            // Py_DecodeLocale 使用的是预初始化阶段就绪的配置，是配置阶段的合法 API。
+            m7a_trace("Py_DecodeLocale(search path item) begin");
+            wchar_t* ws = Py_DecodeLocale(item, NULL);
             if (ws) {
+                m7a_trace("PyWideStringList_Append(search path item) begin");
                 status = PyWideStringList_Append(&config.module_search_paths, ws);
-                PyMem_Free(ws);
+                PyMem_RawFree(ws);
+                m7a_trace("PyWideStringList_Append(search path item) done");
                 if (PyStatus_Exception(status)) {
                     free(copy);
                     goto fail;
                 }
+            } else {
+                m7a_trace("Py_DecodeLocale(search path item) returned NULL");
             }
         }
         free(copy);
