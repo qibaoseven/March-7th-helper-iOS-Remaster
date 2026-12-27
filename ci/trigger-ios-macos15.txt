@@ -1,1 +1,1 @@
-fix embedded python preinit + fine traces 2026-12-27T07:02:39Z
+2026-12-27T07:42:38Z fix python-bootstrap + pip/background fps
