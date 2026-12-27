@@ -39,6 +39,9 @@ final class BackgroundKeepAlive: NSObject, CLLocationManagerDelegate {
         if config.silentAudioKeepAlive {
             audioRequested = true
             startSilentAudio()
+        } else if config.pipKeepAlive {
+            // 没开静音音频时也要为画中画激活 playback 会话；AVSampleBufferDisplayLayer PiP 需要它。
+            configureAudioSession()
         }
         if config.locationKeepAlive {
             locationRequested = true
@@ -57,7 +60,7 @@ final class BackgroundKeepAlive: NSObject, CLLocationManagerDelegate {
         do {
             let session = AVAudioSession.sharedInstance()
             // mixWithOthers：不打断用户正在放的音乐/视频，也便于和其它音频共存
-            try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            try session.setCategory(.playback, mode: .moviePlayback, options: [.mixWithOthers])
             try session.setActive(true, options: [])
         } catch {
             audioError = error.localizedDescription

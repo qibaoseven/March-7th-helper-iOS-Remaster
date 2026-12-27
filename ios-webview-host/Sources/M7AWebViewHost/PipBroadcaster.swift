@@ -15,9 +15,10 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     private let displayLayer = AVSampleBufferDisplayLayer()
     private let containerView = UIView()
     private var controller: AVPictureInPictureController?
-    private var timer: Timer?
+    private let feedQueue = DispatchQueue(label: "top.m7a.ios.pip.feed", qos: .userInteractive)
+    private var feedTimer: DispatchSourceTimer?
     private var isFeedingOnce = false
-    private var silentAudioPlayer: AVAudioPlayer?
+    private var lastFeedLog = Date.distantPast
     private var timebase: CMTimebase?
     private(set) var lastError: String = ""
     private(set) var startedCount = 0
@@ -25,7 +26,6 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     private(set) var feedCount = 0
     private(set) var emptyFrameCount = 0
     private(set) var lastFrameAt: Date?
-    private var lastReviveKick = Date.distantPast
     var autoStartEnabled = false
 
     init(host: IOSWebCloudHost) {
@@ -41,7 +41,7 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     }
 
     var isActive: Bool { controller?.isPictureInPictureActive ?? false }
-    var isFeeding: Bool { timer != nil }
+    var isFeeding: Bool { feedTimer != nil }
 
     /// 把承载 displayLayer 的小视图塞进主窗口根视图的最底层（被 WKWebView / 遮挡窗口盖住，用户看不到）。
     func attach(to view: UIView) {
@@ -90,48 +90,12 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
         controller = pip
     }
 
-    private func activateAudioSession() {
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .moviePlayback, options: [.mixWithOthers])
-            try session.setActive(true, options: [])
-        } catch {
-            NSLog("[m7a-ios-pip] audio session error: %@", String(describing: error))
-        }
-    }
-
-    /// 静音音频循环：audio 后台模式 + 活跃的播放会话，进一步保证 PiP 期间进程不被挂起。
-    private func startSilentAudio() {
-        if let p = silentAudioPlayer {
-            p.play()
-            return
-        }
-        let wav = Self.makeSilentWAV(seconds: 1.0)
-        do {
-            let p = try AVAudioPlayer(data: wav)
-            p.numberOfLoops = -1
-            p.volume = 0.0
-            p.prepareToPlay()
-            p.play()
-            silentAudioPlayer = p
-        } catch {
-            NSLog("[m7a-ios-pip] silent audio error: %@", String(describing: error))
-        }
-    }
-
-    private func stopSilentAudio() {
-        silentAudioPlayer?.stop()
-        silentAudioPlayer = nil
-    }
-
     @discardableResult
     func start() -> [String: Any] {
         ensureController()
         guard let controller else {
             return status().merging(["ok": false, "error": lastError.isEmpty ? "pip_unavailable" : lastError], uniquingKeysWith: { _, b in b })
         }
-        activateAudioSession()
-        startSilentAudio()
         beginFeeding()
 
         if controller.isPictureInPictureActive {
@@ -158,19 +122,15 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
         if let controller, controller.isPictureInPictureActive {
             controller.stopPictureInPicture()
         }
-        timer?.invalidate()
-        timer = nil
-        stopSilentAudio()
+        cancelFeeding()
         return status()
     }
 
     func shutdown() {
-        timer?.invalidate()
-        timer = nil
+        cancelFeeding()
         if let controller, controller.isPictureInPictureActive {
             controller.stopPictureInPicture()
         }
-        stopSilentAudio()
     }
 
     func status() -> [String: Any] {
@@ -196,20 +156,26 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     // MARK: - Feeding
 
     private func beginFeeding() {
-        guard timer == nil else { return }
+        guard feedTimer == nil else { return }
         let interval = max(0.1, host?.config.pipInterval ?? 0.2)
-        // 使用 .common 模式：前台滚动/拖拽或后台 runloop 活动时也能按间隔刷新。
-        let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
+        // DispatchSourceTimer 不依赖主 RunLoop 模式；App 处于后台/音频保活时也能稳定触发。
+        let t = DispatchSource.makeTimerSource(queue: feedQueue)
+        t.schedule(deadline: .now(), repeating: .milliseconds(Int(interval * 1000)), leeway: .milliseconds(10))
+        t.setEventHandler { [weak self] in
             Task { @MainActor in
                 await self?.feedOnce()
             }
         }
-        RunLoop.main.add(t, forMode: .common)
-        timer = t
-        Task { @MainActor in
-            _ = await self.host?.reviveVideoForBackground()
-            await self.feedOnce()
+        t.resume()
+        feedTimer = t
+    }
+
+    private func cancelFeeding() {
+        if let t = feedTimer {
+            t.setEventHandler {}
+            t.cancel()
         }
+        feedTimer = nil
     }
 
     private func feedOnce() async {
@@ -220,20 +186,44 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
         if displayLayer.status == .failed {
             displayLayer.flush()
         }
-        // 后台/可见性切换后 WKWebView 可能把 <video> 暂停或冻结；定期唤醒一次，
-        // 让后续 captureFrame 拿到的是新帧而不是静止画面。
-        if Date().timeIntervalSince(lastReviveKick) >= 1.0 {
-            lastReviveKick = Date()
-            _ = await host.reviveVideoForBackground()
-        }
-        guard let image = await host.snapshotImageForPiP() else {
+        guard let snap = await host.snapshotImageForPiP() else {
             emptyFrameCount += 1
+            logFeedStatsIfNeeded()
             return
+        }
+        if snap.rvfcFrames >= 0 {
+            if lastRVFC >= 0 && snap.rvfcFrames == lastRVFC {
+                staleRVFCTicks += 1
+            } else {
+                staleRVFCTicks = 0
+            }
+            lastRVFC = snap.rvfcFrames
+            if staleRVFCTicks >= 5 && Date().timeIntervalSince(lastStallRevive) >= 3.0 {
+                staleRVFCTicks = 0
+                lastStallRevive = Date()
+                NSLog("[m7a-ios-pip] rvfc stalled at %d, reviving video", snap.rvfcFrames)
+                Task { @MainActor in
+                    _ = await host.reviveVideoForBackground()
+                }
+            }
         }
         feedCount += 1
         lastFrameAt = Date()
-        guard let pixelBuffer = Self.makePixelBuffer(from: image, maxWidth: 480) else { return }
-        enqueue(pixelBuffer: pixelBuffer)
+        if let pixelBuffer = Self.makePixelBuffer(from: snap.image, maxWidth: 480) {
+            enqueue(pixelBuffer: pixelBuffer)
+        }
+        logFeedStatsIfNeeded()
+    }
+
+    private func logFeedStatsIfNeeded() {
+        let now = Date()
+        guard now.timeIntervalSince(lastFeedLog) >= 2.0 else { return }
+        lastFeedLog = now
+        let age = lastFrameAt.map { Int(now.timeIntervalSince($0) * 1000) } ?? -1
+        NSLog("[m7a-ios-pip] feed active=%@ feeding=%@ appState=%d feed=%d empty=%d ageMs=%d layer=%d",
+              isActive ? "true" : "false", isFeeding ? "true" : "false",
+              UIApplication.shared.applicationState.rawValue,
+              feedCount, emptyFrameCount, age, displayLayer.status.rawValue)
     }
 
     private func enqueue(pixelBuffer: CVPixelBuffer) {
@@ -373,7 +363,6 @@ final class PipBroadcaster: NSObject, AVPictureInPictureControllerDelegate, AVPi
     func pictureInPictureControllerDidStopPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {
         stopCount += 1
         NSLog("[m7a-ios-pip] PiP stopped")
-        stopSilentAudio()
     }
 
     func pictureInPictureController(

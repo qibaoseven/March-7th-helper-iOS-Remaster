@@ -1479,7 +1479,9 @@
       };
 
       if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.m7frame) {
-        await window.webkit.messageHandlers.m7frame.postMessage(payload);
+        // 不要 await postMessage 的 reply promise：WKScriptMessageHandlerWithReply 在 App 后台
+        // 可能延迟回复，await 会把整个 callAsyncJavaScript 挂死（表现为画中画永久静止）。
+        window.webkit.messageHandlers.m7frame.postMessage(payload);
         return { ok: true, reqId: reqId, width: sw, height: sh, sourceWidth: dims.width, sourceHeight: dims.height };
       }
       return { ok: false, error: 'no_m7frame_handler' };
@@ -1869,6 +1871,8 @@
         currentTime: Number(v.currentTime || 0),
         readyState: Number(v.readyState || 0),
         rvfcFrames: rvfcState.presentedFrames,
+        decodedFrames: Number(v.webkitDecodedFrameCount || 0),
+        droppedFrames: Number(v.webkitDroppedFrameCount || 0),
         visibilityState: String(document.visibilityState || '')
       };
     },

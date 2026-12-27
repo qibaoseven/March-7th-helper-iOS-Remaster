@@ -207,6 +207,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
     private var videoWatchdogTimer: Timer?
     private var lastVideoTime: Double = -1
     private var videoStallTicks = 0
+    private var videoHealthInFlight = false
     private var lastVideoHealth: [String: Any] = [:]
     private var savedBrightness: CGFloat?
     private var renderGone = false
@@ -385,6 +386,9 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
     /// 每秒读取一次页面 <video> 的健康状态：暂停或 currentTime 连续 2 秒不前进时自动解冻。
     /// 同时 evaluateJavaScript 本身也会唤醒被 iOS 节流的 WebContent 进程。
     private func checkVideoHealth() async {
+        guard !videoHealthInFlight else { return }
+        videoHealthInFlight = true
+        defer { videoHealthInFlight = false }
         let script = """
         (function(){
           try {
@@ -402,8 +406,8 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         if paused {
             videoStallTicks += 1
             if videoStallTicks >= 2 {
-                NSLog("[m7a-ios-host] video paused at %.2fs, reviving", nowTime)
-                _ = await reviveVideoForBackground()
+                NSLog("[m7a-ios-host] video paused at %.2fs, resuming", nowTime)
+                _ = await resumeVideoForBackground()
                 videoStallTicks = 0
             }
             lastVideoTime = nowTime
@@ -446,8 +450,8 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
     }
 
     func applicationDidEnterBackground() {
+        // 注意：后台不要做 pause→play 之类的强解冻，WebKit 在后台可能拒绝无手势 play()，一旦被暂停会永久卡住。
         NSLog("[m7a-ios-host] backgrounded (renderGone=%@ pipActive=%@)", renderGone ? "true" : "false", pip.isActive ? "true" : "false")
-        kickVideoPlayback(after: 0.4)
     }
 
     // MARK: - 视频播放唤醒（后台/切回前台/调试视图）
@@ -466,7 +470,23 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
           } catch (e) { return JSON.stringify({ok:false, error:String(e)}); }
         })()
         """
-        return await evalJS(script)
+        return await evalJS(script, timeout: 1.8)
+    }
+
+    /// 只解冻「已暂停」的视频，不做主动 pause；后台调用更安全。
+    @discardableResult
+    func resumeVideoForBackground() async -> [String: Any] {
+        let script = """
+        (function(){
+          try {
+            var b = window.__m7aWebKitBridge;
+            if (!b) return JSON.stringify({ok:false, reason:'no_bridge'});
+            if (typeof b.resumeVideoIfPaused === 'function') return JSON.stringify(b.resumeVideoIfPaused());
+            return JSON.stringify({ok:false, reason:'no_method'});
+          } catch (e) { return JSON.stringify({ok:false, error:String(e)}); }
+        })()
+        """
+        return await evalJS(script, timeout: 1.5)
     }
 
     func kickVideoPlayback(after delay: Double = 0.0) {
@@ -929,21 +949,40 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
 
     // MARK: - JS Evaluation
 
-    func evalJS(_ script: String) async -> [String: Any] {
-        do {
-            let result = try await webView.evaluateJavaScript(script)
-            return decodeJSResult(result)
-        } catch {
-            return ["ok": false, "error": String(describing: error)]
+    /// 任何 JS 求值都必须有超时：App 切后台后 WebKit 可能挂起 WebContent，没有超时会让
+    /// 调用方（页面探测、任务点击、画中画抓帧）永久卡死甚至堆积成雪崩。
+    private func withTimeout<T>(_ seconds: Double, fallback: T, operation: @escaping @MainActor () async -> T) async -> T {
+        await withTaskGroup(of: T?.self) { group in
+            group.addTask { @MainActor in await operation() }
+            group.addTask {
+                try? await Task.sleep(nanoseconds: UInt64(max(0.05, seconds) * 1_000_000_000))
+                return nil
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first ?? fallback
         }
     }
 
-    func callAsyncJS(_ body: String) async -> [String: Any] {
-        do {
-            let result = try await webView.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page)
-            return decodeJSResult(result)
-        } catch {
-            return ["ok": false, "error": String(describing: error)]
+    func evalJS(_ script: String, timeout: Double = 2.5) async -> [String: Any] {
+        await withTimeout(timeout, fallback: ["ok": false, "error": "js_timeout"]) { @MainActor in
+            do {
+                let result = try await self.webView.evaluateJavaScript(script)
+                return self.decodeJSResult(result)
+            } catch {
+                return ["ok": false, "error": String(describing: error)]
+            }
+        }
+    }
+
+    func callAsyncJS(_ body: String, timeout: Double = 3.0) async -> [String: Any] {
+        await withTimeout(timeout, fallback: ["ok": false, "error": "js_async_timeout"]) { @MainActor in
+            do {
+                let result = try await self.webView.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page)
+                return self.decodeJSResult(result)
+            } catch {
+                return ["ok": false, "error": String(describing: error)]
+            }
         }
     }
 
@@ -997,7 +1036,7 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
             try await withCheckedThrowingContinuation { cont in
                 self.pendingFrameContinuations[reqId] = cont
                 Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 8_000_000_000)
+                    try? await Task.sleep(nanoseconds: 1_200_000_000)
                     if let stale = self.pendingFrameContinuations.removeValue(forKey: reqId) {
                         stale.resume(throwing: NSError(
                             domain: "M7AWebKit",
@@ -1141,13 +1180,26 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
         return pip.status()
     }
 
+    struct PiPSnapshot {
+        let image: UIImage
+        let rvfcFrames: Int
+    }
+
     /// 画中画喂帧用：优先从 <video> 元素抓实时帧（后台也能取到内容），失败退回 WKWebView 快照。
-    func snapshotImageForPiP() async -> UIImage? {
-        let payload = await captureFrame(crop: [0.0, 0.0, 1.0, 1.0], format: "jpeg", quality: config.pipQuality, method: "2d")
-        if case .binary(let data, _, _) = payload, let image = UIImage(data: data) {
-            return image
+    /// 整体限时，避免后台 WebKit 挂起时把喂帧循环永久卡死。
+    func snapshotImageForPiP() async -> PiPSnapshot? {
+        let payload = await withTimeout(1.4, fallback: HTTPResponsePayload.json(["ok": false, "error": "pip_capture_timeout"])) { @MainActor in
+            await self.captureFrame(crop: [0.0, 0.0, 1.0, 1.0], format: "jpeg", quality: self.config.pipQuality, method: "2d")
         }
-        return await takeSnapshotImage()
+        if case .binary(let data, _, let headers) = payload, let image = UIImage(data: data) {
+            let rvfc = Int(headers["X-M7A-RVFC-Frames"] ?? "") ?? -1
+            return PiPSnapshot(image: image, rvfcFrames: rvfc)
+        }
+        let snap = await withTimeout(0.8, fallback: nil as UIImage?) { @MainActor in
+            await self.takeSnapshotImage()
+        }
+        if let snap { return PiPSnapshot(image: snap, rvfcFrames: -1) }
+        return nil
     }
 
     func takeSnapshotImage() async -> UIImage? {
