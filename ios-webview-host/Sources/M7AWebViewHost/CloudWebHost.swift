@@ -687,8 +687,18 @@ final class IOSWebCloudHost: NSObject, WKNavigationDelegate, WKUIDelegate, WKScr
             webView.transform = CGAffineTransform(scaleX: scale, y: scale)
             webView.center = CGPoint(x: bounds.midX, y: topReserve + availH / 2)
         } else {
+            // 普通可见窗口也必须保持 16:9 逻辑视口（默认 1280×720）。
+            // iPad 竖/横屏可用区域约 1.44:1，如果直接铺满，云游戏流会按该比例渲染，
+            // 而截图识别模板全部按 1920×1080 制作，进入游戏后会全部匹配失败（表现为不点击）。
+            let logical = CGSize(
+                width: CGFloat(max(320.0, config.stealthWidth)),
+                height: CGFloat(max(240.0, config.stealthHeight))
+            )
             webView.transform = .identity
-            webView.frame = bounds
+            webView.frame = CGRect(origin: .zero, size: logical)
+            let scale = max(0.05, min(bounds.width / logical.width, bounds.height / logical.height))
+            webView.transform = CGAffineTransform(scaleX: scale, y: scale)
+            webView.center = CGPoint(x: bounds.midX, y: bounds.midY)
         }
     }
 

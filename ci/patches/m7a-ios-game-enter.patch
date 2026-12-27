@@ -1,6 +1,6 @@
---- a/tasks/game/__init__.py	2026-12-27 20:10:56.674090631 +0800
-+++ b/tasks/game/__init__.py	2026-12-27 20:10:56.751089587 +0800
-@@ -425,6 +425,16 @@
+--- a/tasks/game/__init__.py
++++ b/tasks/game/__init__.py
+@@ -425,12 +425,23 @@
          if getattr(cloud_game, "dismiss_web_overlays", lambda: False)():
              time.sleep(0.5)
  
@@ -17,3 +17,10 @@
          def cloud_click_element(*args, **kwargs):
              kwargs.setdefault("prefer_frame_screenshot", False)
              return auto.click_element(*args, **kwargs)
+ 
+         # 点击进入
+         if cloud_click_element("./assets/images/screen/click_enter.png", "image", 0.9):
++            log.info("已点击「点击进入」，等待游戏画面加载")
+             return True
+         # 同意浏览器授权
+         if cloud_click_element("./assets/images/screen/cloud/agree_to_authorize.png", "image", 0.9, take_screenshot=False):

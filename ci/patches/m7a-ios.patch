@@ -9,8 +9,8 @@
          return {}
      arch = (platform.machine() if machine is None else machine).lower()
      if arch in ("arm64", "aarch64"):
---- a/module/game/cloud_webkit.py	2026-12-27 13:37:53.826778838 +0800
-+++ b/module/game/cloud_webkit.py	2026-12-27 13:37:57.108777715 +0800
+--- a/module/game/cloud_webkit.py
++++ b/module/game/cloud_webkit.py
 @@ -50,7 +50,7 @@
  def is_webkit_supported_platform(platform_name: str | None = None, machine: str | None = None) -> bool:
      """当前运行环境是否支持 macOS 系统内置 WebKit 云游戏浏览器。"""
@@ -141,7 +141,31 @@
          self.controller._preserve_browser_on_exit = preserve_existing
          try:
              self.controller._headless_override = headless
-@@ -1782,10 +1854,11 @@
+@@ -1598,6 +1670,7 @@
+ 
+         is_source_crop = isinstance(result, tuple)
+         raw_bytes = result[0] if is_source_crop else result
++        src_size = result[1] if is_source_crop else None
+ 
+         try:
+             with Image.open(io.BytesIO(raw_bytes)) as opened:
+@@ -1618,6 +1691,15 @@
+         expected_w = max(1, int(round(LOGICAL_WIDTH * cw)))
+         expected_h = max(1, int(round(LOGICAL_HEIGHT * ch)))
+         if abs(img.width - expected_w) > 2 or abs(img.height - expected_h) > 2:
++            src_ratio = img.width / max(1, img.height)
++            dst_ratio = expected_w / max(1, expected_h)
++            if abs(src_ratio - dst_ratio) > 0.02 and not getattr(self, "_aspect_warned", False):
++                self._aspect_warned = True
++                src_info = f"{src_size[0]}x{src_size[1]}" if src_size else "snapshot"
++                self._log_warning(
++                    f"WebKit 抓帧宽高比异常：图像 {img.width}x{img.height}（源 {src_info}），"
++                    f"目标 {expected_w}x{expected_h}；宿主页面视口应保持 16:9"
++                )
+             img = img.resize((expected_w, expected_h), Image.Resampling.BILINEAR)
+ 
+         return img, (left, top, img.width, img.height), 1
+@@ -1782,10 +1864,11 @@
                      client.request_json("/flush_cookies", timeout=3.0)
                  except Exception:
                      pass
