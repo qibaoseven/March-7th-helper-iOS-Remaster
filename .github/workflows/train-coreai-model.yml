@@ -108,21 +108,21 @@ jobs:
         run: |
           set -euo pipefail
           "$PYTHON" - <<'PY'
-import json, os
-from pathlib import Path
-out = Path(os.environ['AI_RUN_DIR'])
-meta = json.loads((out/'data'/'meta.json').read_text(encoding='utf-8'))
-(out/'models'/'model_config.json').write_text(json.dumps({
-    'version': 2,
-    'arch': 'AnchorNet(stride8)',
-    'input': [1, 3, 216, 384],
-    'input_normalization': '(rgb/255-0.5)/0.5',
-    'output': [1, len(meta['ids'])],
-    'threshold': 0.65,
-    'classes': meta['ids'],
-    'names': meta['names'],
-}, ensure_ascii=False, indent=1), encoding='utf-8')
-PY
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['AI_RUN_DIR'])
+          meta = json.loads((out/'data'/'meta.json').read_text(encoding='utf-8'))
+          (out/'models'/'model_config.json').write_text(json.dumps({
+              'version': 2,
+              'arch': 'AnchorNet(stride8)',
+              'input': [1, 3, 216, 384],
+              'input_normalization': '(rgb/255-0.5)/0.5',
+              'output': [1, len(meta['ids'])],
+              'threshold': 0.65,
+              'classes': meta['ids'],
+              'names': meta['names'],
+          }, ensure_ascii=False, indent=1), encoding='utf-8')
+          PY
           "$PYTHON" ai-training/scripts/make_report.py
 
       - name: Prepare result
