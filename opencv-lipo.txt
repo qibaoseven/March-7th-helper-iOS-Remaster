@@ -1,0 +1,1 @@
+Architectures in the fat file: /Users/runner/work/_temp/opencv-build/out/opencv2.framework/opencv2 are: arm64 

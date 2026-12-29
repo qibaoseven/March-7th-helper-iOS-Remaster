@@ -1,0 +1,300 @@
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/licenses/opencv4/protobuf-README.md
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv.a
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_thread.a
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_hal.a
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/opencv.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/licenses/opencv4/SoftFloat-COPYING.txt
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/libopencv_world.a
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/affine.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/async.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/base.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/bindings_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/bufferpool.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/check.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/core.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/core_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/block.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/border_interpolate.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/color.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/common.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/cuda_compat.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/datamov_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/color_detail.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/reduce.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/reduce_key_val.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/transform_detail.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/type_traits_detail.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/detail/vec_distance_detail.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/dynamic_smem.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/emulation.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/filters.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/funcattrib.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/functional.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/limits.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/reduce.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/saturate_cast.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/scan.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/simd_functions.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/transform.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/type_traits.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/utility.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/vec_distance.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/vec_math.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/vec_traits.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/warp.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/warp_reduce.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda/warp_shuffle.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda_stream_accessor.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cuda_types.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cv_cpu_dispatch.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cv_cpu_helper.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cvdef.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cvstd.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cvstd.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/cvstd_wrapper.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/detail/async_promise.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/detail/dispatch_helper.impl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/detail/exception_ptr.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/directx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/dualquaternion.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/dualquaternion.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/eigen.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/fast_math.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/hal.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/interface.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_avx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_avx512.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_cpp.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_forward.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_lasx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_legacy_ops.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_lsx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_math.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_msa.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_neon.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_rvv071.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_rvv_scalable.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_sse.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_sse_em.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_vsx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/intrin_wasm.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/msa_macros.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/hal/simd_utils.impl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/mat.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/mat.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/matx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/matx.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/neon_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/ocl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/ocl_genbase.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/ocl_defs.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/opencl_info.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/opencl_svm.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_clblas.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_clfft.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_core.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_core_wrappers.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/autogenerated/opencl_gl_wrappers.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_clblas.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_clfft.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_core.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_core_wrappers.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_gl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_gl_wrappers.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_svm_20.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_svm_definitions.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opencl/runtime/opencl_svm_hsa_extension.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/opengl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/operations.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/optim.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/ovx.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/parallel/backend/parallel_for.openmp.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/parallel/backend/parallel_for.tbb.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/parallel/parallel_backend.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/persistence.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/quaternion.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/quaternion.inl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/saturate.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/simd_intrinsics.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/softfloat.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/sse_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/traits.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/types.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/types_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utility.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/allocator_stats.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/allocator_stats.impl.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/filesystem.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/fp_control_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/instrumentation.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/logger.defines.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/logger.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/logtag.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/tls.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/utils/trace.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/va_intel.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/version.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/core/vsx_utils.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/all_indices.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/allocator.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/any.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/autotuned_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/composite_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/config.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/defines.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/dist.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/dummy.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/dynamic_bitset.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/flann.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/flann_base.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/general.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/ground_truth.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/heap.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/hierarchical_clustering_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/index_testing.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/kdtree_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/kdtree_single_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/kmeans_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/linear_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/logger.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/lsh_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/lsh_table.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/matrix.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/miniflann.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/nn_index.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/object_factory.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/params.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/random.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/result_set.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/sampling.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/saving.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/simplex_downhill.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/flann/timer.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs/imgcodecs.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs/imgcodecs_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs/ios.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs/legacy/constants_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgcodecs/macosx.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/bindings.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/detail/gcgraph.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/detail/legacy.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/hal/hal.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/hal/interface.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/imgproc.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/imgproc_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/segmentation.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/imgproc/types_c.h
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/include/opencv2/world.hpp
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_eye.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_eye_tree_eyeglasses.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalcatface.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalcatface_extended.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalface_alt.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalface_alt2.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalface_alt_tree.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_frontalface_default.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_fullbody.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_lefteye_2splits.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_license_plate_rus_16stages.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_lowerbody.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_profileface.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_righteye_2splits.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_russian_plate_number.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_smile.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/haarcascades/haarcascade_upperbody.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/lbpcascades/lbpcascade_frontalcatface.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/lbpcascades/lbpcascade_frontalface.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/lbpcascades/lbpcascade_frontalface_improved.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/lbpcascades/lbpcascade_profileface.xml
+-- Installing: /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/share/opencv4/lbpcascades/lbpcascade_silverware.xml
+
+=================================
+CMake
+=================================
+
+Executing: cmake -GXcode -DAPPLE_FRAMEWORK=ON -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=Release -DOPENCV_INCLUDE_INSTALL_PATH=include -DOPENCV_3P_LIB_INSTALL_PATH=lib/3rdparty -DFRAMEWORK_NAME=opencv2 -DBUILD_opencv_objc=OFF -DBUILD_opencv_video=OFF -DBUILD_opencv_videoio=OFF -DBUILD_opencv_highgui=OFF -DBUILD_opencv_calib3d=OFF -DBUILD_opencv_features2d=OFF -DBUILD_opencv_dnn=OFF -DBUILD_opencv_ml=OFF -DBUILD_opencv_objdetect=OFF -DBUILD_opencv_photo=OFF -DBUILD_opencv_stitching=OFF -DBUILD_opencv_gapi=OFF -DBUILD_opencv_java=OFF -DBUILD_opencv_python=OFF -DBUILD_opencv_ts=OFF -DIOS_ARCH=arm64 -DCMAKE_TOOLCHAIN_FILE=/Users/runner/work/_temp/opencv-build/opencv/platforms/ios/cmake/Toolchains/Toolchain-iPhoneOS_Xcode.cmake -DCPU_BASELINE=DETECT /Users/runner/work/_temp/opencv-build/opencv
+
+=================================
+Xcodebuild
+=================================
+
+Executing: xcodebuild IPHONEOS_DEPLOYMENT_TARGET=17.0 ARCHS=arm64 -sdk iphoneos -configuration Release -parallelizeTargets -jobs 3 -target ALL_BUILD build
+Executing: cmake -DBUILD_TYPE=Release -P cmake_install.cmake
+::endgroup::
+::group::Merge libs arm64 iPhoneOS
+Merging libraries:
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/libopencv_world.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibpng.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_hal.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibwebp.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_thread.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libzlib.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv.a
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a
+Executing: ['libtool', '-static', '-o', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/lib/Release/libopencv_merged.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/libopencv_world.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibpng.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_hal.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibwebp.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_thread.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libzlib.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv.a', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a'] in None
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcapistd.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcapistd.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcapistd.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcapistd.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcapistd.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcapistd.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jccoefct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccoefct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccoefct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jccolor.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccolor.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccolor.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jccolor.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccolor.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jccolor.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcdctmgr.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdctmgr.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdctmgr.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcdiffct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdiffct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdiffct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcdiffct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdiffct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcdiffct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jclossls.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jclossls.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jclossls.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jclossls.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jclossls.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jclossls.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcmainct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcmainct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcmainct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcmainct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcmainct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcmainct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcprepct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcprepct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcprepct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcprepct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcprepct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcprepct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcsample.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcsample.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcsample.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jcsample.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcsample.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jcsample.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdapistd.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdapistd.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdapistd.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdapistd.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdapistd.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdapistd.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdcoefct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcoefct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcoefct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdcolor.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcolor.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcolor.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdcolor.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcolor.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdcolor.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jddctmgr.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddctmgr.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddctmgr.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jddiffct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddiffct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddiffct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jddiffct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddiffct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jddiffct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdlossls.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdlossls.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdlossls.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdlossls.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdlossls.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdlossls.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdmainct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmainct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmainct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdmainct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmainct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmainct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdmerge.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmerge.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdmerge.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdpostct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdpostct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdpostct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdpostct.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdpostct.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdpostct.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdsample.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdsample.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdsample.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jdsample.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdsample.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jdsample.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jfdctfst.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jfdctfst.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jfdctfst.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jfdctint.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jfdctint.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jfdctint.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jidctflt.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctflt.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctflt.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jidctfst.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctfst.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctfst.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jidctint.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctint.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctint.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jidctred.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctred.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jidctred.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jquant1.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jquant1.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jquant1.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jquant2.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jquant2.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jquant2.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jutils.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jutils.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jutils.o)'
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: warning duplicate member name 'jutils.o' from '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jutils.o)' and '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a(jutils.o)'
+Executing: libtool -static -o /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/lib/Release/libopencv_merged.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/libopencv_world.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibpng.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_hal.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibwebp.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv_thread.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libzlib.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/libkleidicv.a /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/install/lib/3rdparty/liblibjpeg-turbo.a
+::endgroup::
+Creating universal library from:
+	/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/lib/Release/libopencv_merged.a
+Executing: ['lipo', '-create', '/Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/lib/Release/libopencv_merged.a', '-o', '/Users/runner/work/_temp/opencv-build/out/opencv2.framework/Versions/A/opencv2'] in None
+Executing: lipo -create /Users/runner/work/_temp/opencv-build/out/build/build-arm64-iphoneos/lib/Release/libopencv_merged.a -o /Users/runner/work/_temp/opencv-build/out/opencv2.framework/Versions/A/opencv2
+-rw-r--r--  1 runner  staff   5.7M Dec 29 15:19 /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ci-out/opencv2.framework.zip
+
+/Users/runner/work/_temp/opencv-build/out/opencv2.framework:
+total 0
+lrwxr-xr-x  1 runner  staff    24B Dec 29 15:19 Headers -> Versions/Current/Headers
+lrwxr-xr-x  1 runner  staff    24B Dec 29 15:19 Modules -> Versions/Current/Modules
+lrwxr-xr-x  1 runner  staff    24B Dec 29 15:19 opencv2 -> Versions/Current/opencv2
+lrwxr-xr-x  1 runner  staff    26B Dec 29 15:19 Resources -> Versions/Current/Resources
+drwxr-xr-x  4 runner  staff   128B Dec 29 15:19 Versions
