@@ -1,0 +1,95 @@
+name: Build OpenCV iOS Framework
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/trigger-opencv-ios.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opencv-ios
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    env:
+      OPENCV_TAG: "4.13.0"
+      LOG: opencv-ios.log
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          cmake --version | head -1
+          python3 --version
+          sw_vers
+
+      - name: Build minimal static OpenCV framework (arm64 device)
+        id: build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            set -euo pipefail
+            WORK="$RUNNER_TEMP/opencv-build"
+            rm -rf "$WORK"; mkdir -p "$WORK"
+            git clone --depth 1 --branch "$OPENCV_TAG" https://github.com/opencv/opencv.git "$WORK/opencv"
+            cd "$WORK/opencv"
+            python3 platforms/ios/build_framework.py "$WORK/out" \
+              --iphoneos_archs arm64 \
+              --build_only_specified_archs \
+              --iphoneos_deployment_target 17.0 \
+              --framework_name opencv2 \
+              --disable-swift \
+              --without objc \
+              --without video \
+              --without videoio \
+              --without highgui \
+              --without calib3d \
+              --without features2d \
+              --without dnn \
+              --without ml \
+              --without objdetect \
+              --without photo \
+              --without stitching \
+              --without gapi \
+              --without java \
+              --without python \
+              --without ts
+            FRAMEWORK="$WORK/out/opencv2.framework"
+            test -f "$FRAMEWORK/opencv2"
+            mkdir -p "$GITHUB_WORKSPACE/ci-out"
+            ditto -c -k --sequesterRsrc --keepParent "$FRAMEWORK" "$GITHUB_WORKSPACE/ci-out/opencv2.framework.zip"
+            lipo -info "$FRAMEWORK/opencv2" > "$GITHUB_WORKSPACE/ci-out/opencv-lipo.txt" || true
+            ls -lh "$FRAMEWORK" "$GITHUB_WORKSPACE/ci-out/opencv2.framework.zip"
+          } 2>&1 | tee "$GITHUB_WORKSPACE/$LOG"
+
+      - name: Prepare result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-out
+          if [ -f "$LOG" ]; then
+            gzip -9 -c "$LOG" > ci-out/build.log.gz || true
+            tail -300 "$LOG" > ci-out/tail.txt || true
+          fi
+          if [ "${{ steps.build.outcome }}" = "success" ]; then echo PASS > ci-out/status.txt; else echo FAIL > ci-out/status.txt; fi
+          ls -lh ci-out > ci-out/listing.txt || true
+          bash ci/push-result.sh ci-output-opencv-ios ci-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Fail job if build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1
