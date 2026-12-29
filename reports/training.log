@@ -1,0 +1,11 @@
+epoch 01 loss=3.5525 f1=0.1267 mAP=0.1315 top1=0.104 pos=0.400 neg=0.344 sec=33.3
+epoch 02 loss=1.5627 f1=0.2548 mAP=0.2692 top1=0.360 pos=0.397 neg=0.151 sec=31.4
+epoch 03 loss=0.8704 f1=0.3821 mAP=0.4007 top1=0.540 pos=0.478 neg=0.114 sec=33.5
+epoch 04 loss=0.6175 f1=0.4561 mAP=0.4831 top1=0.626 pos=0.558 neg=0.105 sec=38.9
+epoch 05 loss=0.4735 f1=0.4886 mAP=0.5363 top1=0.730 pos=0.578 neg=0.082 sec=34.8
+epoch 06 loss=0.3837 f1=0.5484 mAP=0.5918 top1=0.735 pos=0.618 neg=0.075 sec=29.6
+epoch 07 loss=0.3113 f1=0.5917 mAP=0.6216 top1=0.777 pos=0.626 neg=0.063 sec=29.8
+epoch 08 loss=0.2618 f1=0.5934 mAP=0.6329 top1=0.801 pos=0.637 neg=0.062 sec=25.6
+epoch 09 loss=0.2369 f1=0.6042 mAP=0.6412 top1=0.801 pos=0.652 neg=0.061 sec=28.8
+epoch 10 loss=0.2231 f1=0.6104 mAP=0.6458 top1=0.806 pos=0.640 neg=0.057 sec=25.0
+epoch 10 loss=0.2231 f1=0.6104 mAP=0.6458 top1=0.806 pos=0.640 neg=0.057 sec=25.0

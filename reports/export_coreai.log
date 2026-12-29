@@ -1,0 +1,6 @@
+checkpoint: /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/out/models/screen_anchor_net_ft_state.pt
+/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/scripts/export_coreai.py:25: UserWarning: coreai-torch has only been validated with torch<=2.13.0; found torch 2.16.0. Some functionality may not work as expected.
+  import coreai_torch
+coreai-torch 0.4.4 torch 2.16.0
+coreai-torch 0.4.4: converting 1 program(s) to Core AI
+saved Core AI asset: /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/out/models/screen_anchor_net.aimodel [('main.hash', 32), ('main.mlirb', 367340), ('metadata.json', 103)]

@@ -1,0 +1,2 @@
+real background frames: 7
+generated train=1800 val=240 classes=57 -> /Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/out/data

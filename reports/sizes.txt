@@ -1,0 +1,17 @@
+4.0K	ci-out/models/model_config.json
+4.0K	ci-out/reports/compile_coreml.log
+4.0K	ci-out/reports/coreai_export.json
+4.0K	ci-out/reports/dataset.log
+4.0K	ci-out/reports/export_coreai.log
+4.0K	ci-out/reports/export_coreml.log
+4.0K	ci-out/reports/finetune_real.log
+4.0K	ci-out/reports/metrics.json
+4.0K	ci-out/reports/real_eval.log
+4.0K	ci-out/reports/real_eval.md
+4.0K	ci-out/reports/training.log
+8.0K	ci-out/reports/training_report.md
+ 20K	ci-out/reports/real_eval.json
+332K	ci-out/models/screen_anchor_net.aimodel.tar.gz
+352K	ci-out/models/screen_anchor_net.mlmodel
+368K	ci-out/models/screen_anchor_net.aimodel
+384K	ci-out/models/screen_anchor_net.mlmodelc
