@@ -62,8 +62,6 @@ targets:
           - "-lc++"
           - "-framework"
           - "CoreML"
-          - "-weak_framework"
-          - "CoreAI"
           - "-lz"
           - "-lexpat"
           - "-lsqlite3"
