@@ -1,0 +1,152 @@
+name: Train Screen Model (Core AI / Core ML - Linux CI)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/trigger-coreai-linux.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: train-coreai-model-linux
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      M7A_REF: "3c8cea78b1f6943470c5c874d0a1553f1d4b5860"
+      AI_RUN_DIR: "${{ github.workspace }}/ai-training/out"
+      AI_THREADS: "4"
+      AI_TRAIN_N: "1800"
+      AI_VAL_N: "240"
+      AI_EPOCHS: "10"
+      AI_FT_EPOCHS: "4"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          python3 --version
+          uname -m
+          sw_vers
+
+      - name: Fetch March7thAssistant screen assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          M7A="$PWD/ai-training/.m7a"
+          rm -rf "$M7A"; mkdir -p "$M7A/assets"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/moesnow/March7thAssistant.git "$M7A/repo"
+          git -C "$M7A/repo" fetch -q --depth 1 origin "$M7A_REF" && git -C "$M7A/repo" checkout -q FETCH_HEAD
+          git -C "$M7A/repo" sparse-checkout set assets/config assets/images
+          cp -R "$M7A/repo/assets/config" "$M7A/assets/config"
+          cp -R "$M7A/repo/assets/images" "$M7A/assets/images"
+          test -f "$M7A/assets/config/screens.json"
+          find "$M7A/assets/images/screen" -type f | wc -l
+
+      - name: Install Python training dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet torch torchvision numpy pillow opencv-python-headless coremltools coreai-torch==0.4.4
+          python - <<'PY'
+          import torch, coremltools, coreai_torch, cv2
+          print('torch', torch.__version__, 'coremltools', coremltools.__version__, 'coreai_torch', getattr(coreai_torch, '__version__', '?'), 'cv2', cv2.__version__)
+          PY
+          echo "PYTHON=$RUNNER_TEMP/venv/bin/python" >> "$GITHUB_ENV"
+
+      - name: Generate dataset
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$AI_RUN_DIR/reports" "$AI_RUN_DIR/models"
+          M7A_ROOT="$PWD/ai-training/.m7a" "$PYTHON" ai-training/scripts/build_dataset.py 2>&1 | tee "$AI_RUN_DIR/reports/dataset.log"
+
+      - name: Train baseline
+        shell: bash
+        run: |
+          set -o pipefail
+          "$PYTHON" ai-training/scripts/train.py --epochs "$AI_EPOCHS" --batch 16 2>&1 | tee "$AI_RUN_DIR/reports/training.log"
+
+      - name: Fine-tune with real title frame + battle hard negatives
+        shell: bash
+        run: |
+          set -o pipefail
+          "$PYTHON" ai-training/scripts/finetune_real.py 2>&1 | tee "$AI_RUN_DIR/reports/finetune_real.log"
+
+      - name: Evaluate on real / web screenshots
+        shell: bash
+        run: |
+          set -o pipefail
+          "$PYTHON" ai-training/scripts/eval_model.py 2>&1 | tee "$AI_RUN_DIR/reports/real_eval.log"
+
+      - name: Export Core ML model
+        shell: bash
+        run: |
+          set -o pipefail
+          "$PYTHON" ai-training/scripts/export_coreml.py 2>&1 | tee "$AI_RUN_DIR/reports/export_coreml.log"
+
+      - name: Export Core AI aimodel
+        shell: bash
+        run: |
+          set -o pipefail
+          "$PYTHON" ai-training/scripts/export_coreai.py 2>&1 | tee "$AI_RUN_DIR/reports/export_coreai.log"
+
+      - name: Build model config and training report
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$PYTHON" - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['AI_RUN_DIR'])
+          meta = json.loads((out/'data'/'meta.json').read_text(encoding='utf-8'))
+          (out/'models'/'model_config.json').write_text(json.dumps({
+              'version': 2,
+              'arch': 'AnchorNet(stride8)',
+              'input': [1, 3, 216, 384],
+              'input_normalization': '(rgb/255-0.5)/0.5',
+              'output': [1, len(meta['ids'])],
+              'threshold': 0.65,
+              'classes': meta['ids'],
+              'names': meta['names'],
+          }, ensure_ascii=False, indent=1), encoding='utf-8')
+          PY
+          "$PYTHON" ai-training/scripts/make_report.py
+
+      - name: Prepare result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-out/models ci-out/reports
+          SRC="$AI_RUN_DIR"
+          if [ -d "$SRC/models" ]; then
+            cp -R "$SRC/models"/. ci-out/models/ 2>/dev/null || true
+          fi
+          if [ -d "$SRC/reports" ]; then
+            cp -R "$SRC/reports"/. ci-out/reports/ 2>/dev/null || true
+          fi
+          # keep only useful files in models
+          rm -f ci-out/models/*_state.pt ci-out/models/*.mlpackage 2>/dev/null || true
+          # compile Core ML model ahead-of-time for iOS if possible
+          if [ -f ci-out/models/screen_anchor_net.mlmodel ] && command -v xcrun >/dev/null 2>&1; then
+            xcrun coremlcompiler compile ci-out/models/screen_anchor_net.mlmodel ci-out/models/ 2>&1 | tee -a ci-out/reports/compile_coreml.log || true
+          fi
+          tar -czf ci-out/models/screen_anchor_net.aimodel.tar.gz -C ci-out/models screen_anchor_net.aimodel 2>/dev/null || true
+          du -sh ci-out/models/* ci-out/reports/* 2>/dev/null | sort -h > ci-out/reports/sizes.txt || true
+          echo "${{ job.status }}" > ci-out/reports/status.txt
+          bash ci/push-result.sh ci-output-coreai ci-out
+        env:
+          GH_TOKEN: ${{ github.token }}
