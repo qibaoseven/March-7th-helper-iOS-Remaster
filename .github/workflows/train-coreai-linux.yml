@@ -64,9 +64,9 @@ jobs:
             python3 -m pip install --break-system-packages --quiet --upgrade pip
             python3 -m pip install --break-system-packages --quiet torch torchvision numpy pillow opencv-python-headless coremltools coreai-torch==0.4.4
             python3 - <<'INNER'
-import torch, coremltools, coreai_torch, cv2
-print('torch', torch.__version__, 'coremltools', coremltools.__version__, 'coreai_torch', getattr(coreai_torch, '__version__', '?'), 'cv2', cv2.__version__)
-INNER
+            import torch, coremltools, coreai_torch, cv2
+            print('torch', torch.__version__, 'coremltools', coremltools.__version__, 'coreai_torch', getattr(coreai_torch, '__version__', '?'), 'cv2', cv2.__version__)
+            INNER
           } 2>&1 | tee "$AI_RUN_DIR/reports/install.log"
           echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"
 
