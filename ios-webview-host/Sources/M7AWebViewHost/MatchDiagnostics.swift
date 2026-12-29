@@ -45,10 +45,13 @@ final class MatchDiagnostics {
     private func summaryLocked(now: Date) -> (matchedCount: Int, highest: (screenId: String, score: Double, backend: String, shot: String)?) {
         pruneLocked(now: now)
         let matchedCount = entries.filter { $0.matched }.count
-        let highest = entries.max { a, b in
+        var highest: (screenId: String, score: Double, backend: String, shot: String)? = nil
+        if let e = entries.max(by: { a, b in
             if a.score != b.score { return a.score < b.score }
             return a.time < b.time
-        }.map { ($0.screenId, $0.score, $0.backend, $0.screenshot) }
+        }) {
+            highest = (screenId: e.screenId, score: e.score, backend: e.backend, shot: e.screenshot)
+        }
         return (matchedCount, highest)
     }
 
