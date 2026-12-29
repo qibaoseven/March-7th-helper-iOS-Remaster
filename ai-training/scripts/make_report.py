@@ -19,7 +19,7 @@ import torch
 ft = torch.load(ft_ckpt, map_location="cpu", weights_only=False) if ft_ckpt.exists() else {}
 final = metrics.get("final", {})
 lines = [
-    "# 崩铁界面识别模型训练报告（CI / Apple Silicon）",
+    "# 崩铁界面识别模型训练报告（CI）",
     "",
     "## 数据与模型",
     "",
@@ -68,7 +68,7 @@ lines += [
     "## 结论",
     "",
     "- 合成验证与云游戏标题帧表现正常，说明链路（训练 → Core ML/Core AI 导出）已打通。",
-    "- 网络英文/日文攻略图与中文云游戏界面存在明显域差异；App 中 AI 置信度不足时会自动回退原生 OpenCV 模板匹配，避免误识别。",
+    "- 网络英文/日文攻略图与中文云游戏界面存在明显域差异（域外图片会出现高置信误报）；App 中 AI 仅作为候选优先，必须再通过原生 OpenCV 模板复核才会采用，否则回退全量 OpenCV 扫描。",
 ]
 (REPORTS / "training_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("wrote", REPORTS / "training_report.md")

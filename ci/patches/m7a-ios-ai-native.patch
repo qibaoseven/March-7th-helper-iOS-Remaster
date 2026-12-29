@@ -52,7 +52,7 @@
                      with self.lock:
                          if not self.current_screen or self.current_screen_threshold < result:
                              self.current_screen = screen_name
-@@ -649,6 +673,35 @@
+@@ -649,6 +673,49 @@
                  break
              self._reset_screen_state()
              found_event.clear()
@@ -70,17 +70,31 @@
 +                                best_score = float(best.get("score", 0.0))
 +                                ai_threshold = float(ai_result.get("threshold", 0.65))
 +                                if best_id in target_map and best_score >= ai_threshold:
-+                                    self.current_screen = best_id
-+                                    self.current_screen_threshold = best_score
-+                                    _diag_record(
-+                                        ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, True,
-+                                        frame=frame, top=top, note="ai-first",
++                                    # AI 先给出候选，再用原生 OpenCV 模板做一次复核，避免域外画面误报。
++                                    verify_score = self._find_screen_image(
++                                        target_map[best_id], "image_score", None, take_screenshot=False,
 +                                    )
-+                                    return True
-+                                _diag_record(
-+                                    ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, False,
-+                                    frame=frame, top=top, note="ai-low-confidence",
-+                                )
++                                    if verify_score is not None and verify_score >= self.SCREEN_MATCH_THRESHOLD:
++                                        self.current_screen = best_id
++                                        self.current_screen_threshold = max(best_score, float(verify_score))
++                                        _diag_record(
++                                            ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, True,
++                                            frame=frame, top=top,
++                                            note="ai+opencv-verified ocv=%.3f" % float(verify_score),
++                                        )
++                                        return True
++                                    _diag_record(
++                                        ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, False,
++                                        frame=frame, top=top,
++                                        note="ai-rejected-by-opencv ocv=%s" % (
++                                            "none" if verify_score is None else "%.3f" % float(verify_score)
++                                        ),
++                                    )
++                                else:
++                                    _diag_record(
++                                        ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, False,
++                                        frame=frame, top=top, note="ai-low-confidence",
++                                    )
 +                except _FATAL_SCREEN_ERRORS:
 +                    raise
 +                except Exception as e:
@@ -88,7 +102,7 @@
  
              import psutil
              mem = psutil.virtual_memory()
-@@ -684,6 +737,15 @@
+@@ -684,6 +751,15 @@
                  self._reset_screen_state()
                  break
              if self.current_screen:
@@ -104,7 +118,7 @@
                  return True
  
              if allow_text_fallback:
-@@ -703,6 +765,27 @@
+@@ -703,6 +779,27 @@
              if not recognition_allowed():
                  self._reset_screen_state()
                  break
@@ -132,7 +146,7 @@
              if auto_recover:
                  self.recover_current_screen()
              else:
-@@ -838,6 +921,30 @@
+@@ -838,6 +935,30 @@
      def _find_screen_image(self, definition, find_type, threshold=None, *, take_screenshot=True):
          region = definition.get("image_crop")
          if region is None:
@@ -163,7 +177,7 @@
              return self._find_image(definition["image_path"], find_type, threshold,
                                      take_screenshot=take_screenshot)
  
-@@ -855,7 +962,11 @@
+@@ -855,7 +976,11 @@
          pixels = np.asarray(frame.crop(tuple(region)).convert("RGB"))[:, :, ::-1].copy()
          score, location = ImageUtils.scale_and_match_template(pixels, template)
          self.logger.debug(f"目标图片：{path} 导航栏相似度：{score:.2f} 匹配阈值：{threshold}")
