@@ -195,7 +195,7 @@ def _native_match_template(image, templ, method):
                     res = _native_http("/cv/match_template", payload, timeout=10.0)
             if res is not None and res[0] == 200 and res[1].get("x-m7a-cv-ok") == "1":
                 status, rh, data = res
-                oh, ow = [int(v) for v in rh["x-m7a-cv-shape"].split(",")]
+                ow, oh = [int(v) for v in rh["x-m7a-cv-shape"].split(",")]
                 arr = _np.frombuffer(data, dtype="<f4", count=ow * oh).reshape((oh, ow)).copy()
                 with _NATIVE_LOCK:
                     _NATIVE_KNOWN_FRAMES.add(key)

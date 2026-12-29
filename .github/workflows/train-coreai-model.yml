@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   train:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 240
     env:
       M7A_REF: "3c8cea78b1f6943470c5c874d0a1553f1d4b5860"
