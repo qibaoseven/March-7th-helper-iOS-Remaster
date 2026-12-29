@@ -88,8 +88,13 @@ jobs:
           DST="$PROJ_DIR/Resources/ai-model"
           mkdir -p "$DST"
           cp "$SRC/model_config.json" "$DST/model_config.json"
-          test -d "$SRC/screen_anchor_net.mlmodelc"
-          cp -R "$SRC/screen_anchor_net.mlmodelc" "$DST/"
+          if [ -d "$SRC/screen_anchor_net.mlmodelc" ]; then
+            cp -R "$SRC/screen_anchor_net.mlmodelc" "$DST/"
+          else
+            test -f "$SRC/screen_anchor_net.mlmodel"
+            xcrun coremlcompiler compile "$SRC/screen_anchor_net.mlmodel" "$DST" 2>&1 | tee coreml-compile.log
+            test -d "$DST/screen_anchor_net.mlmodelc"
+          fi
           if [ -f "$SRC/screen_anchor_net.aimodel.tar.gz" ]; then
             tar -xzf "$SRC/screen_anchor_net.aimodel.tar.gz" -C "$RUNNER_TEMP"
             rm -rf "$DST/screen_anchor_net.aimodel.bin"
