@@ -34,7 +34,7 @@ let package = Package(
             publicHeadersPath: "include",
             cxxSettings: [
                 .headerSearchPath("../../Vendor/opencv/opencv2.framework/Headers"),
-                .unsafeFlags(["-std=c++17"]),
+                .unsafeFlags(["-std=c++17", "-F\(packageDir)/Vendor/opencv"]),
             ],
             linkerSettings: [
                 .unsafeFlags(["-F\(packageDir)/Vendor/opencv", "-framework", "opencv2", "-lc++"]),
