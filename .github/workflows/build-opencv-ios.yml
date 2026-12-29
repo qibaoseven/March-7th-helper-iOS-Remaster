@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: opencv-ios
+  group: opencv-ios-v2
   cancel-in-progress: false
 
 jobs:

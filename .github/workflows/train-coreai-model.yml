@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: train-coreai-model
+  group: train-coreai-model-v2
   cancel-in-progress: false
 
 jobs:
