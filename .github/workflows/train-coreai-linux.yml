@@ -33,10 +33,10 @@ jobs:
 
       - name: Show toolchain
         run: |
-          xcodebuild -version
-          python3 --version
-          uname -m
-          sw_vers
+          (xcodebuild -version || echo "no xcodebuild on $(uname -a)") || true
+          python3 --version || true
+          uname -m || true
+          (sw_vers || cat /etc/os-release | head -3) || true
 
       - name: Fetch March7thAssistant screen assets
         shell: bash
