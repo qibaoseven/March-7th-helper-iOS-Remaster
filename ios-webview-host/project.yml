@@ -32,6 +32,9 @@ targets:
       - path: Resources/m7a-src
         buildPhase: resources
         type: folder
+      - path: Resources/ai-model
+        buildPhase: resources
+        type: folder
     settings:
       base:
         SWIFT_OBJC_BRIDGING_HEADER: Sources/M7AWebViewHost/M7AWebViewHost-Bridging-Header.h
@@ -39,6 +42,7 @@ targets:
         HEADER_SEARCH_PATHS:
           - "$(inherited)"
           - "$(SRCROOT)/Sources/PyBridge/include"
+          - "$(SRCROOT)/Sources/OpenCVBridge/include"
           - "$(SRCROOT)/Vendor/python/include/python3.15"
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
@@ -48,6 +52,14 @@ targets:
           - "-F$(SRCROOT)/Vendor/python"
           - "-framework"
           - "Python"
+          - "-F$(SRCROOT)/Vendor/opencv"
+          - "-framework"
+          - "opencv2"
+          - "-lc++"
+          - "-framework"
+          - "CoreML"
+          - "-weak_framework"
+          - "CoreAI"
           - "-lz"
           - "-lexpat"
           - "-lsqlite3"

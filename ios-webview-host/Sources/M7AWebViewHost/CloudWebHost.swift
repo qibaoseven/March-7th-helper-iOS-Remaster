@@ -9,7 +9,7 @@ import QuartzCore
 private let HOST_VERSION = "1.0.0-ios"
 let DEFAULT_CLOUD_URL = "https://sr.mihoyo.com/cloud/"
 private let DEFAULT_USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15"
-let MAX_HTTP_BODY_BYTES = 4 * 1024 * 1024
+let MAX_HTTP_BODY_BYTES = 12 * 1024 * 1024
 
 // MARK: - 登录 iframe 注册脚本（只注入子 frame，与 macOS 版一致）
 

@@ -29,14 +29,26 @@ let package = Package(
             ]
         ),
         .target(
+            name: "OpenCVBridge",
+            path: "Sources/OpenCVBridge",
+            publicHeadersPath: "include",
+            cxxSettings: [
+                .headerSearchPath("../../Vendor/opencv/opencv2.framework/Headers"),
+                .unsafeFlags(["-std=c++17"]),
+            ],
+            linkerSettings: [
+                .unsafeFlags(["-F\(packageDir)/Vendor/opencv", "-framework", "opencv2", "-lc++"]),
+            ]
+        ),
+        .target(
             name: "M7AWebViewHost",
-            dependencies: ["PyBridge"],
+            dependencies: ["PyBridge", "OpenCVBridge"],
             path: "Sources/M7AWebViewHost",
             swiftSettings: [
                 .swiftLanguageMode(.v5),
             ],
             linkerSettings: [
-                .unsafeFlags(["-F\(packageDir)/Vendor/python", "-framework", "Python", "-Xlinker", "-rpath", "-Xlinker", "@executable_path/Frameworks"]),
+                .unsafeFlags(["-F\(packageDir)/Vendor/python", "-framework", "Python", "-F\(packageDir)/Vendor/opencv", "-framework", "opencv2", "-lc++", "-framework", "CoreML", "-Xlinker", "-rpath", "-Xlinker", "@executable_path/Frameworks"]),
                 .linkedLibrary("z"),
                 .linkedLibrary("expat"),
                 .linkedLibrary("sqlite3"),

@@ -297,6 +297,56 @@ final class LocalControlServer: @unchecked Sendable {
         case "/flush_cookies":
             return .json(await host.flushCookies())
 
+        case "/cv/status":
+            return .json([
+                "ok": true,
+                "available": OpenCVNative.isAvailable,
+                "version": OpenCVNative.version,
+            ])
+
+        case "/cv/match_template":
+            let frameKey = (body["frame_hash"] as? String) ?? ""
+            let tplB64 = (body["template_base64"] as? String) ?? ""
+            let method = (body["method"] as? NSNumber)?.intValue ?? 5
+            guard !frameKey.isEmpty, let tplData = Data(base64Encoded: tplB64), !tplData.isEmpty else {
+                return .json(["ok": false, "error": "missing_frame_key_or_template"])
+            }
+            do {
+                if let fb = body["frame_base64"] as? String, !fb.isEmpty, let frameData = Data(base64Encoded: fb) {
+                    try OpenCVNative.cacheFrame(key: frameKey, jpegData: frameData)
+                }
+                let r = try OpenCVNative.matchCached(frameKey: frameKey, templateData: tplData, method: method)
+                let headers: [String: String] = [
+                    "X-M7A-CV-Ok": "1",
+                    "X-M7A-CV-Shape": "\(r.width),\(r.height)",
+                    "X-M7A-CV-Min": String(format: "%.8g", r.minVal),
+                    "X-M7A-CV-Max": String(format: "%.8g", r.maxVal),
+                    "X-M7A-CV-MinLoc": "\(r.minLoc.0),\(r.minLoc.1)",
+                    "X-M7A-CV-MaxLoc": "\(r.maxLoc.0),\(r.maxLoc.1)",
+                    "X-M7A-CV-Ms": String(format: "%.3f", r.elapsedMs),
+                    "X-M7A-CV-Backend": "opencv-\(OpenCVNative.version)",
+                ]
+                return .binary(data: r.data, contentType: "application/octet-stream", headers: headers)
+            } catch {
+                return .json(["ok": false, "error": error.localizedDescription])
+            }
+
+        case "/diag/match":
+            return .json(MatchDiagnostics.shared.report(body))
+
+        case "/diag/status":
+            return .json(MatchDiagnostics.shared.status())
+
+        case "/ai/status":
+            return .json(await ScreenAIService.shared.status())
+
+        case "/ai/classify":
+            let b64 = (body["image_base64"] as? String) ?? ""
+            guard let data = Data(base64Encoded: b64), !data.isEmpty else {
+                return .json(["ok": false, "error": "missing_image_base64"])
+            }
+            return .json(await ScreenAIService.shared.classify(jpegData: data))
+
         case "/ocr":
             let b64 = (body["image_base64"] as? String) ?? ""
             let langs = (body["languages"] as? [String]) ?? ["zh-Hans", "en-US"]

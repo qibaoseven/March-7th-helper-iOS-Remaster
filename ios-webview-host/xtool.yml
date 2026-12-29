@@ -7,4 +7,5 @@ resources:
   - Resources/Assets.xcassets
   - Resources/python-runtime
   - Resources/m7a-src
+  - Resources/ai-model
 skipLSP: true

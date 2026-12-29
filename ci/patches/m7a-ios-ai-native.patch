@@ -1,0 +1,178 @@
+--- a/module/screen/screen.py
++++ b/module/screen/screen.py
+@@ -33,6 +33,24 @@
+ from module.ocr import ocr
+ from utils.pause import pause_ctl
+ 
++try:
++    import m7a_ai as _m7a_ai
++except Exception:  # pragma: no cover
++    _m7a_ai = None
++try:
++    import m7a_diag as _m7a_diag
++except Exception:  # pragma: no cover
++    _m7a_diag = None
++
++
++def _diag_record(backend, screen_id, score, threshold, matched, frame=None, top=None, note=""):
++    if _m7a_diag is None:
++        return
++    try:
++        _m7a_diag.record(backend, screen_id, score, threshold, matched, frame=frame, top=top, note=note)
++    except Exception:
++        pass
++
+ 
+ _FATAL_SCREEN_ERRORS = (AdbError, WebCloudError, InputInterrupted, GameWindowLost, ProfileAssetNotFoundError)
+ 
+@@ -596,17 +614,23 @@
+             return deadline is None or time.monotonic() < deadline
+ 
+         # 定义内部函数用于在线程中识别界面
++        probe_scores = {}
++        probe_lock = threading.Lock()
++
+         def find_screen(screen_name, screen):
+             if found_event.is_set():
+                 return None
+             try:
+                 result = self._find_screen_image(
+                     screen,
+-                    "image_threshold",
+-                    self.SCREEN_MATCH_THRESHOLD,
++                    "image_score",
++                    None,
+                     take_screenshot=False,
+                 )
+-                if result and not found_event.is_set():
++                if result is not None:
++                    with probe_lock:
++                        probe_scores[screen_name] = float(result)
++                if result is not None and result >= self.SCREEN_MATCH_THRESHOLD and not found_event.is_set():
+                     with self.lock:
+                         if not self.current_screen or self.current_screen_threshold < result:
+                             self.current_screen = screen_name
+@@ -649,6 +673,35 @@
+                 break
+             self._reset_screen_state()
+             found_event.clear()
++            ai_result = None
++            if _m7a_ai is not None:
++                try:
++                    frame = auto.screenshot
++                    if _is_full_frame(frame) and _m7a_ai.available():
++                        ai_result = _m7a_ai.classify(frame)
++                        if ai_result and ai_result.get("ok"):
++                            top = ai_result.get("top") or []
++                            if top:
++                                best = top[0]
++                                best_id = str(best.get("id", ""))
++                                best_score = float(best.get("score", 0.0))
++                                ai_threshold = float(ai_result.get("threshold", 0.65))
++                                if best_id in target_map and best_score >= ai_threshold:
++                                    self.current_screen = best_id
++                                    self.current_screen_threshold = best_score
++                                    _diag_record(
++                                        ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, True,
++                                        frame=frame, top=top, note="ai-first",
++                                    )
++                                    return True
++                                _diag_record(
++                                    ai_result.get("backend", "ai"), best_id, best_score, ai_threshold, False,
++                                    frame=frame, top=top, note="ai-low-confidence",
++                                )
++                except _FATAL_SCREEN_ERRORS:
++                    raise
++                except Exception as e:
++                    self.logger.debug(f"AI 界面识别失败，回退模板匹配：{e}")
+ 
+             import psutil
+             mem = psutil.virtual_memory()
+@@ -684,6 +737,15 @@
+                 self._reset_screen_state()
+                 break
+             if self.current_screen:
++                best_name, best_score = "", 0.0
++                with probe_lock:
++                    if probe_scores:
++                        best_name, best_score = max(probe_scores.items(), key=lambda kv: kv[1])
++                if best_name:
++                    _diag_record(
++                        "native-opencv", self.current_screen, best_score, self.SCREEN_MATCH_THRESHOLD, True,
++                        frame=auto.screenshot, note="opencv-match",
++                    )
+                 return True
+ 
+             if allow_text_fallback:
+@@ -703,6 +765,27 @@
+             if not recognition_allowed():
+                 self._reset_screen_state()
+                 break
++            try:
++                ocv_name, ocv_score = "", 0.0
++                with probe_lock:
++                    if probe_scores:
++                        ocv_name, ocv_score = max(probe_scores.items(), key=lambda kv: kv[1])
++                ai_top = (ai_result or {}).get("top") or []
++                ai_best = ai_top[0] if ai_top else None
++                ai_score = float(ai_best.get("score", 0.0)) if ai_best else 0.0
++                if ai_best and ai_score >= ocv_score:
++                    _diag_record(
++                        (ai_result or {}).get("backend", "ai"), str(ai_best.get("id", "")), ai_score,
++                        float((ai_result or {}).get("threshold", 0.65)), False,
++                        frame=auto.screenshot, top=ai_top, note="ai+opencv-below-threshold",
++                    )
++                elif ocv_name:
++                    _diag_record(
++                        "native-opencv", ocv_name, ocv_score, self.SCREEN_MATCH_THRESHOLD, False,
++                        frame=auto.screenshot, note="opencv-below-threshold",
++                    )
++            except Exception as e:
++                self.logger.debug(f"匹配诊断记录失败：{e}")
+             if auto_recover:
+                 self.recover_current_screen()
+             else:
+@@ -838,6 +921,30 @@
+     def _find_screen_image(self, definition, find_type, threshold=None, *, take_screenshot=True):
+         region = definition.get("image_crop")
+         if region is None:
++            if find_type == "image_score":
++                try:
++                    if take_screenshot:
++                        auto.take_screenshot()
++                    frame = auto.screenshot
++                    if not _is_full_frame(frame):
++                        return None
++                    pixels = np.asarray(frame.convert("RGB"))[:, :, ::-1].copy()
++                    paths = definition["image_path"]
++                    paths = paths if isinstance(paths, (list, tuple)) else [paths]
++                    best = None
++                    for image_path in paths:
++                        path = get_ui_profile(cfg).resolve_image_path(image_path)
++                        template = ImageUtils.read_image(path, cv2.IMREAD_COLOR)
++                        if template is None or template.shape[0] > pixels.shape[0] or template.shape[1] > pixels.shape[1]:
++                            continue
++                        score, _ = ImageUtils.scale_and_match_template(pixels, template)
++                        if np.isfinite(score) and (best is None or score > best):
++                            best = float(score)
++                    return best
++                except _FATAL_SCREEN_ERRORS:
++                    raise
++                except Exception:
++                    return None
+             return self._find_image(definition["image_path"], find_type, threshold,
+                                     take_screenshot=take_screenshot)
+ 
+@@ -855,7 +962,11 @@
+         pixels = np.asarray(frame.crop(tuple(region)).convert("RGB"))[:, :, ::-1].copy()
+         score, location = ImageUtils.scale_and_match_template(pixels, template)
+         self.logger.debug(f"目标图片：{path} 导航栏相似度：{score:.2f} 匹配阈值：{threshold}")
+-        if not np.isfinite(score) or (threshold is not None and score < threshold):
++        if not np.isfinite(score):
++            return None
++        if find_type == "image_score":
++            return float(score)
++        if threshold is not None and score < threshold:
+             mask_config = definition.get("image_mask")
+             if not mask_config:
+                 return None

@@ -60,6 +60,18 @@ fetch_ci_file() {
   git -C "$ROOT" show "origin/$branch:$file" > "$out" 2>/dev/null || return 1
   [ -s "$out" ]
 }
+# OpenCV iOS 静态 framework（由 build-opencv-ios.yml 生成并推到 ci-output-opencv-ios 分支）
+if [ -d "$APP/Vendor/opencv/opencv2.framework" ]; then
+  echo "[prepare] using cached OpenCV framework at Vendor/opencv"
+elif fetch_ci_file ci-output-opencv-ios opencv2.framework.zip "$WORK/opencv2.framework.zip"; then
+  echo "[prepare] installing OpenCV framework from ci-output-opencv-ios ($(du -h "$WORK/opencv2.framework.zip" | cut -f1))"
+  rm -rf "$APP/Vendor/opencv"; mkdir -p "$APP/Vendor/opencv"
+  unzip -q -o "$WORK/opencv2.framework.zip" -d "$APP/Vendor/opencv"
+  test -f "$APP/Vendor/opencv/opencv2.framework/opencv2" || { echo "[prepare] ERROR: OpenCV framework missing binary"; exit 1; }
+else
+  echo "[prepare] WARNING: OpenCV framework not available (ci-output-opencv-ios)"
+fi
+
 mkdir -p "$WORK/wheels"
 WHEELS="$ROOT/ci-inputs/wheels"
 if [ -s "$WHEELS/pillow.tar.gz" ]; then
@@ -97,6 +109,8 @@ if [ -d "$ROOT/ios-native/python-packages/cv2" ]; then
   rm -rf "$SITE/cv2" "$SITE/cv2-4.13.0.92.dist-info"
   cp -R "$ROOT/ios-native/python-packages/cv2" "$SITE/cv2"
   cp -R "$ROOT/ios-native/python-packages/cv2-4.13.0.92.dist-info" "$SITE/" 2>/dev/null || true
+  cp "$ROOT/ios-native/python-packages/m7a_ai.py" "$SITE/m7a_ai.py"
+  cp "$ROOT/ios-native/python-packages/m7a_diag.py" "$SITE/m7a_diag.py"
 fi
 ls "$SITE" | head -30
 
@@ -144,6 +158,10 @@ fi
 if [ -f "$ROOT/ci/patches/m7a-ios-native-frame.patch" ]; then
   echo "[prepare] applying March7thAssistant iOS patch (native video frame + fast screen scan + click_enter first)"
   patch -p1 -d "$APP/Resources/m7a-src" --no-backup-if-mismatch < "$ROOT/ci/patches/m7a-ios-native-frame.patch" || echo "[prepare] WARNING: m7a-ios-native-frame.patch partially failed"
+fi
+if [ -f "$ROOT/ci/patches/m7a-ios-ai-native.patch" ]; then
+  echo "[prepare] applying m7a-ios-ai-native.patch"
+  patch -p1 -d "$APP/Resources/m7a-src" --no-backup-if-mismatch < "$ROOT/ci/patches/m7a-ios-ai-native.patch" || echo "[prepare] WARNING: m7a-ios-ai-native.patch partially failed"
 fi
 # iOS 版 rapidocr 兼容层（Swift Vision OCR 后端，替换 onnxruntime/OpenVINO/ncnn）
 if [ -d "$APP/Python/rapidocr_shim/rapidocr" ]; then

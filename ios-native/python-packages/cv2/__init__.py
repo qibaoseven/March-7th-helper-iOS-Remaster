@@ -9,6 +9,10 @@ from __future__ import annotations
 import io as _io
 import math as _math
 import os as _os
+import base64 as _b64
+import hashlib as _hashlib
+import json as _json
+import time as _time
 from typing import Iterable, Sequence
 
 import numpy as _np
@@ -25,6 +29,187 @@ except Exception:  # pragma: no cover - graceful fallback
 import threading as _threading
 
 __version__ = "4.13.0"
+
+# ---------------------------------------------------------------------------
+# Native OpenCV bridge (iOS host /cv/match_template). Falls back silently to
+# the pure-Python SciPy implementation if the host or framework is unavailable.
+# ---------------------------------------------------------------------------
+_NATIVE_LOCK = _threading.Lock()
+_NATIVE_KNOWN_FRAMES = set()
+_NATIVE_FRAME_B64 = {}
+_NATIVE_STATUS = None
+_NATIVE_LAST_PROBE = 0.0
+_NATIVE_STATS = {
+    "native_calls": 0,
+    "native_ok": 0,
+    "native_failures": 0,
+    "native_ms": 0.0,
+    "last_error": "",
+}
+
+
+def _native_env():
+    if _os.environ.get("M7A_CV_NATIVE", "1") == "0":
+        return None
+    port = _os.environ.get("M7A_HOST_PORT")
+    token = _os.environ.get("M7A_HOST_TOKEN")
+    if not port or not token:
+        return None
+    try:
+        return int(port), str(token)
+    except Exception:
+        return None
+
+
+def _native_http(path, payload, timeout=8.0):
+    env = _native_env()
+    if env is None:
+        return None
+    import http.client
+    port, token = env
+    body = _json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {
+        "Host": "127.0.0.1:%d" % port,
+        "Content-Type": "application/json",
+        "Content-Length": str(len(body)),
+        "X-M7A-Token": token,
+        "Connection": "close",
+    }
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout)
+    try:
+        conn.request("POST", path, body=body, headers=headers)
+        resp = conn.getresponse()
+        data = resp.read()
+        rh = {k.lower(): v for k, v in resp.getheaders()}
+        return resp.status, rh, data
+    finally:
+        conn.close()
+
+
+def _native_available():
+    global _NATIVE_STATUS, _NATIVE_LAST_PROBE
+    if _native_env() is None:
+        return False
+    if _NATIVE_STATUS is True:
+        return True
+    now = _time.monotonic()
+    if now - _NATIVE_LAST_PROBE < 5.0:
+        return False
+    _NATIVE_LAST_PROBE = now
+    try:
+        res = _native_http("/cv/status", {}, timeout=2.0)
+        if res is not None:
+            status, _rh, data = res
+            obj = _json.loads(data.decode("utf-8"))
+            if status == 200 and obj.get("available"):
+                _NATIVE_STATUS = True
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def native_stats():
+    with _NATIVE_LOCK:
+        out = dict(_NATIVE_STATS)
+        out["native_available"] = _NATIVE_STATUS is True
+        out["known_frames"] = len(_NATIVE_KNOWN_FRAMES)
+    return out
+
+
+def _native_encode(arr, *, frame=False):
+    a = _to_ndarray(arr)
+    if a.ndim == 2:
+        if a.dtype != _np.uint8:
+            a = _np.clip(a, 0, 255).astype(_np.uint8)
+        img = _Image.fromarray(a, mode="L")
+    elif a.ndim == 3:
+        if a.shape[2] == 4:
+            a = a[..., :3]
+        if a.shape[2] != 3:
+            raise ValueError("native encoder expects 1/3 channels")
+        if a.dtype != _np.uint8:
+            a = _np.clip(a, 0, 255).astype(_np.uint8)
+        img = _Image.fromarray(_np.ascontiguousarray(a), mode="RGB")
+    else:
+        raise ValueError("native encoder expects 2D/3D image")
+    buf = _io.BytesIO()
+    if frame:
+        img.save(buf, format="JPEG", quality=95, subsampling=0)
+    else:
+        img.save(buf, format="PNG", compress_level=3)
+    return buf.getvalue()
+
+
+def _native_frame_key(a):
+    c = _np.ascontiguousarray(a)
+    h = _hashlib.blake2b(c.view(_np.uint8), digest_size=10).hexdigest()
+    return "%s:%s:%s" % (c.shape, c.dtype, h)
+
+
+def _native_record_failure(msg):
+    with _NATIVE_LOCK:
+        _NATIVE_STATS["native_failures"] += 1
+        _NATIVE_STATS["last_error"] = str(msg)[:300]
+
+
+def _native_match_template(image, templ, method):
+    if not _native_available():
+        return None
+    a = _to_ndarray(image)
+    b = _to_ndarray(templ)
+    if a.ndim not in (2, 3) or b.ndim not in (2, 3):
+        return None
+    if a.shape[0] < b.shape[0] or a.shape[1] < b.shape[1]:
+        return None
+    if a.ndim == 3 and a.shape[2] not in (3, 4):
+        return None
+    if b.ndim == 3 and b.shape[2] not in (1, 3, 4):
+        return None
+    key = _native_frame_key(a)
+    with _NATIVE_LOCK:
+        frame_b64 = _NATIVE_FRAME_B64.get(key)
+        known = key in _NATIVE_KNOWN_FRAMES
+    if frame_b64 is None:
+        frame_b64 = _b64.b64encode(_native_encode(a, frame=True)).decode("ascii")
+        with _NATIVE_LOCK:
+            if len(_NATIVE_FRAME_B64) >= 6:
+                _NATIVE_FRAME_B64.clear()
+            _NATIVE_FRAME_B64[key] = frame_b64
+    tpl_b64 = _b64.b64encode(_native_encode(b, frame=False)).decode("ascii")
+    payload = {"frame_hash": key, "template_base64": tpl_b64, "method": int(method)}
+    if not known:
+        payload["frame_base64"] = frame_b64
+    with _NATIVE_LOCK:
+        _NATIVE_STATS["native_calls"] += 1
+    try:
+        res = _native_http("/cv/match_template", payload, timeout=10.0)
+        if res is not None:
+            status, rh, data = res
+            if status != 200 or rh.get("x-m7a-cv-ok") != "1":
+                # Host may have restarted or evicted the cached frame: retry once with frame data.
+                if known and (b"frame_not_cached" in data or status != 200):
+                    with _NATIVE_LOCK:
+                        _NATIVE_KNOWN_FRAMES.discard(key)
+                    payload["frame_base64"] = frame_b64
+                    res = _native_http("/cv/match_template", payload, timeout=10.0)
+            if res is not None and res[0] == 200 and res[1].get("x-m7a-cv-ok") == "1":
+                status, rh, data = res
+                oh, ow = [int(v) for v in rh["x-m7a-cv-shape"].split(",")]
+                arr = _np.frombuffer(data, dtype="<f4", count=ow * oh).reshape((oh, ow)).copy()
+                with _NATIVE_LOCK:
+                    _NATIVE_KNOWN_FRAMES.add(key)
+                    _NATIVE_STATS["native_ok"] += 1
+                    try:
+                        _NATIVE_STATS["native_ms"] += float(rh.get("x-m7a-cv-ms", "0"))
+                    except Exception:
+                        pass
+                return arr
+            snippet = data[:200] if res is not None else b""
+            _native_record_failure(snippet)
+    except Exception as exc:
+        _native_record_failure(exc)
+    return None
 
 # ---------------------------------------------------------------------------
 # Constants (kept compatible with OpenCV values)
@@ -973,6 +1158,16 @@ def _prep_match(u, v, mask=None):
 
 
 def matchTemplate(image, templ, method, result=None, mask=None):
+    if mask is None and method in (TM_SQDIFF, TM_SQDIFF_NORMED, TM_CCORR, TM_CCORR_NORMED, TM_CCOEFF, TM_CCOEFF_NORMED):
+        try:
+            native = _native_match_template(image, templ, method)
+            if native is not None:
+                if result is not None:
+                    result[...] = native
+                    return result
+                return native
+        except Exception as _native_exc:
+            _native_record_failure(_native_exc)
     a, b, m = _prep_match(image, templ, mask)
     H, W, C = a.shape; h, w, _ = b.shape
     oh, ow = H - h + 1, W - w + 1
