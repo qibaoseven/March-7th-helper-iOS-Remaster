@@ -1,0 +1,29 @@
+== ci-out/三月七小助手-iOS-1.1-nativecv-ai.ipa
+    66784  12-30-2026 11:28   Payload/M7AWebViewHost.app/m7a-src/module/screen/screen.py
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/
+      114  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/README.txt
+     2587  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/model_config.json
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/
+      103  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/metadata.json
+   367340  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/main.mlirb
+       32  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/main.hash
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/
+      714  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.shape
+     4407  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.net
+     1387  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/metadata.json
+   359872  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.weights
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model/
+       64  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model/coremldata.bin
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/neural_network_optionals/
+       40  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/neural_network_optionals/coremldata.bin
+      163  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/coremldata.bin
+        0  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/analytics/
+      484  12-30-2026 11:28   Payload/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/analytics/coremldata.bin
+    78460  12-30-2026 11:28   Payload/M7AWebViewHost.app/python-runtime/lib/python3.15/site-packages/cv2/__init__.py
+     3150  12-30-2026 11:28   Payload/M7AWebViewHost.app/python-runtime/lib/python3.15/site-packages/m7a_ai.py
+== ci-out/三月七小助手-iOS-1.1-nativecv.ipa
+    66784  12-30-2026 11:27   Payload/M7AWebViewHost.app/m7a-src/module/screen/screen.py
+        0  12-30-2026 11:27   Payload/M7AWebViewHost.app/ai-model/
+      114  12-30-2026 11:27   Payload/M7AWebViewHost.app/ai-model/README.txt
+    78460  12-30-2026 11:27   Payload/M7AWebViewHost.app/python-runtime/lib/python3.15/site-packages/cv2/__init__.py
+     3150  12-30-2026 11:27   Payload/M7AWebViewHost.app/python-runtime/lib/python3.15/site-packages/m7a_ai.py

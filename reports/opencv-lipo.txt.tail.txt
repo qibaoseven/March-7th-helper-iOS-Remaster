@@ -1,0 +1,1 @@
+Architectures in the fat file: ios-webview-host/Vendor/opencv/opencv2.framework/opencv2 are: arm64 

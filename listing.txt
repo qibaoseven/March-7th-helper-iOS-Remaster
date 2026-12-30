@@ -1,0 +1,12 @@
+total 402328
+-rw-r--r--   1 runner  staff   1.6M Dec 30 11:28 三月七小助手-iOS-1.1-nativecv-ai-dSYM.zip
+-rw-r--r--   1 runner  staff    94M Dec 30 11:28 三月七小助手-iOS-1.1-nativecv-ai.ipa
+-rw-r--r--   1 runner  staff   1.6M Dec 30 11:27 三月七小助手-iOS-1.1-nativecv-dSYM.zip
+-rw-r--r--   1 runner  staff    93M Dec 30 11:27 三月七小助手-iOS-1.1-nativecv.ipa
+-rw-r--r--   1 runner  staff   1.8K Dec 30 11:27 ai-model-files.txt
+-rw-r--r--   1 runner  staff   9.8K Dec 30 11:28 app-verify-ai.txt
+-rw-r--r--   1 runner  staff   8.4K Dec 30 11:27 app-verify-native.txt
+-rw-r--r--   1 runner  staff     0B Dec 30 11:28 listing.txt
+drwxr-xr-x   3 runner  staff    96B Dec 30 11:27 M7AWebViewHost.app.dSYM
+drwxr-xr-x   6 runner  staff   192B Dec 30 11:27 models
+drwxr-xr-x  17 runner  staff   544B Dec 30 11:28 reports

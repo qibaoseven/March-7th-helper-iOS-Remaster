@@ -1,0 +1,149 @@
+APP=ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app
+ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost: Mach-O 64-bit executable arm64
+--- otool -L ---
+ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/M7AWebViewHost:
+	@rpath/Python.framework/Python (compatibility version 3.15.0, current version 3.15.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.180.0)
+	/System/Library/Frameworks/CoreML.framework/CoreML (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+	/usr/lib/libexpat.1.dylib (compatibility version 7.0.0, current version 8.0.0)
+	/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 360.1.0)
+	/usr/lib/libbz2.1.0.dylib (compatibility version 1.0.0, current version 1.0.8)
+	/usr/lib/liblzma.5.dylib (compatibility version 6.0.0, current version 6.3.0)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 3502.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+	/System/Library/Frameworks/AVFAudio.framework/AVFAudio (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)
+	/System/Library/Frameworks/AVKit.framework/AVKit (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Combine.framework/Combine (compatibility version 1.0.0, current version 3022.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 3502.0.0)
+	/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)
+	/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 2964.0.4)
+	/System/Library/Frameworks/CoreMedia.framework/CoreMedia (compatibility version 1.0.0, current version 3225.7.1)
+	/System/Library/Frameworks/CoreVideo.framework/CoreVideo (compatibility version 1.2.0, current version 1.5.0)
+	/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1.11.0)
+	/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 61439.122.1)
+	/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 6.5.4)
+	/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 8506.1.101)
+	/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 8.0.78)
+	/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 621.2.5)
+	/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2330.7.1, weak)
+	/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 62.0.0, weak)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 1.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 328.255.30, weak)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)
+	/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 2.1.0, weak)
+	/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 44.0.1, weak)
+	/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)
+	/usr/lib/swift/libswiftCoreMedia.dylib (compatibility version 1.0.0, current version 3225.7.1)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 310.100.8)
+	/usr/lib/swift/libswiftDataDetection.dylib (compatibility version 1.0.0, current version 801.2.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 54.0.0)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 368.12.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 8.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 940.4.0, weak)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 4.0.0, weak)
+	/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 841.8.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 69.120.3, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 1.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1062.100.1)
+	/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 21.0.0, weak)
+	/usr/lib/swift/libswiftCoreGraphics.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftWebKit.dylib (compatibility version 1.0.0, current version 621.2.5)
+--- LC_BUILD_VERSION ---
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform 2
+    minos 17.0
+      sdk 18.5
+   ntools 1
+     tool 3
+--- Info.plist ---
+{
+  "BuildMachineOSBuild" => "24H241"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "三月七小助手·原生CV+AI"
+  "CFBundleExecutable" => "M7AWebViewHost"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "top.m7a.M7AWebViewHost.ai"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "M7AWebViewHost"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "22F76"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "18.5"
+  "DTSDKBuild" => "22F76"
+  "DTSDKName" => "iphoneos18.5"
+  "DTXcode" => "1640"
+  "DTXcodeBuild" => "16F6"
+  "LSSupportsOpeningDocumentsInPlace" => 1
+  "MinimumOSVersion" => "17.0"
+  "NSAppTransportSecurity" => {
+    "NSAllowsArbitraryLoads" => 0
+    "NSAllowsLocalNetworking" => 1
+  }
+  "NSLocationAlwaysAndWhenInUseUsageDescription" => "用于在切到后台时继续进行自动化（仅 3 公里级粗定位保活）"
+  "NSLocationWhenInUseUsageDescription" => "仅用于粗定位保活后台运行，不记录也不上传位置"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => 0
+  }
+  "UIBackgroundModes" => [
+    0 => "audio"
+    1 => "location"
+  ]
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UIFileSharingEnabled" => 1
+  "UILaunchScreen" => {
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationLandscapeRight"
+  ]
+}
+--- ai-model ---
+-rw-r--r--  1 runner  staff   114B Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/README.txt
+-rw-r--r--  1 runner  staff   2.5K Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/model_config.json
+-rw-r--r--  1 runner  staff   103B Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/metadata.json
+-rw-r--r--  1 runner  staff   359K Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/main.mlirb
+-rw-r--r--  1 runner  staff    32B Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.aimodel.bin/main.hash
+-rw-r--r--  1 runner  staff   714B Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.shape
+-rw-r--r--  1 runner  staff   4.3K Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.net
+-rw-r--r--  1 runner  staff   1.4K Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/metadata.json
+-rw-r--r--  1 runner  staff   351K Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/model.espresso.weights
+-rw-r--r--  1 runner  staff   163B Dec 30 11:27 ios-webview-host/build-ai/Release-iphoneos/M7AWebViewHost.app/ai-model/screen_anchor_net.mlmodelc/coremldata.bin
+--- Opencv symbols ---
+00000001000779bc t _$s10Foundation13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFs5Int32V_Tg50109$s14M7AWebViewHost12OpenCVNativeO20preprocessClassifier8jpegData5width6heightSaySfG10Foundation0J0V_S2itKFZs5I8VSWXEfU_SaySfGAA0B0VS3iSays4Int8VGTf1ncn_nTf4nnngnnnn_n
+000000010007840c t _$s10Foundation13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFs5Int32V_Tg50123$s14M7AWebViewHost12OpenCVNativeO11matchCached8frameKey12templateData6methodAA0E13CVMatchOutputVSS_10Foundation0L0VSitKFZs5I26VSPys4Int8VGXEfU_ANSWXEfU_SPys4Int8VGAA0B0VSiSo0K14ACVMatchResultaSayALGTf1ncn_nTf4nnngnnn_n
+00000001000782c4 t _$s10Foundation13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFs5Int32V_Tg5084$s14M7AWebViewHost12OpenCVNativeO10cacheFrame3key8jpegDataySS_10Foundation0K0VtKFZs5I26VSPys4Int8VGXEfU_AKSWXEfU_SPys0Z0VGAA0B0VSayALGTf1ncn_nTf4nnngn_n

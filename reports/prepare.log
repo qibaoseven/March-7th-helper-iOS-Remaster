@@ -1,0 +1,79 @@
+[prepare] app=/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host
+[prepare] extracting dist-python.tar.gz ( 35M)
+ 43M	/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Vendor/python
+ 72M	/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Resources/python-runtime
+[prepare] installing OpenCV framework from ci-output-opencv-ios (5.7M)
+[prepare] installing PIL from ci-inputs/wheels/pillow.tar.gz (692K)
+[prepare] installing scipy from ci-inputs/wheels/scipy.tar.gz ( 19M)
+[prepare] installing psutil from ci-inputs/wheels/psutil.tar.gz (104K)
+[prepare] installing cv2 compatibility layer
+bin
+certifi
+certifi-2026.11.20.dist-info
+charset_normalizer
+charset_normalizer-3.5.3.dist-info
+cv2
+cv2-4.13.0.92.dist-info
+idna
+idna-3.22.dist-info
+m7a_ai.py
+m7a_diag.py
+numpy
+PIL
+psutil
+README.txt
+requests
+requests-2.34.2.dist-info
+scipy
+urllib3
+urllib3-2.8.1.dist-info
+bin
+certifi
+certifi-2026.11.20.dist-info
+charset_normalizer
+charset_normalizer-3.5.3.dist-info
+cv2
+cv2-4.13.0.92.dist-info
+idna
+idna-3.22.dist-info
+m7a_ai.py
+m7a_diag.py
+numpy
+PIL
+psutil
+README.txt
+requests
+requests-2.34.2.dist-info
+scipy
+urllib3
+urllib3-2.8.1.dist-info
+[prepare] fetching March7thAssistant (https://github.com/moesnow/March7thAssistant @ 3c8cea78b1f6943470c5c874d0a1553f1d4b5860)
+[prepare] m7a assets: agent app audio cloud config images locales logo model screenshot 
+[prepare] applying March7thAssistant iOS patch (WKWebView host attach)
+patching file 'module/config/config.py'
+patching file 'module/game/cloud_webkit.py'
+[prepare] applying March7thAssistant iOS patch (skip click_enter when already in game)
+patching file 'tasks/game/__init__.py'
+[prepare] applying March7thAssistant iOS patch (native video frame + fast screen scan + click_enter first)
+patching file 'module/game/cloud_webkit.py'
+patching file 'module/screen/screen.py'
+patching file 'tasks/game/__init__.py'
+[prepare] applying m7a-ios-ai-native.patch
+patching file 'module/screen/screen.py'
+[prepare] installing rapidocr shim (Vision OCR backend)
+__pycache__
+attr
+attrs
+attrs-26.1.0.dist-info
+bin
+[prepare] m7a-src tree:
+_vendor
+assets
+dynamic_guide.py
+m7a_ios.py
+main.py
+module
+tasks
+utils
+ 80M	/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ios-webview-host/Resources/m7a-src
+[prepare] done

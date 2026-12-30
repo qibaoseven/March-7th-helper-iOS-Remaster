@@ -1,0 +1,16 @@
+drwxr-xr-x  6 runner  staff  192 Dec 30 11:27 ios-webview-host/Resources/ai-model
+-rw-r--r--  1 runner  staff  114 Dec 30 11:25 ios-webview-host/Resources/ai-model/README.txt
+-rw-r--r--  1 runner  staff  2587 Dec 30 11:27 ios-webview-host/Resources/ai-model/model_config.json
+drwxr-xr-x  5 runner  staff  160 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.aimodel.bin
+-rw-r--r--  1 runner  staff  103 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.aimodel.bin/metadata.json
+-rw-r--r--  1 runner  staff  367340 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.aimodel.bin/main.mlirb
+-rw-r--r--  1 runner  staff  32 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.aimodel.bin/main.hash
+drwxr-xr-x  10 runner  staff  320 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc
+-rw-r--r--  1 runner  staff  714 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/model.espresso.shape
+-rw-r--r--  1 runner  staff  4407 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/model.espresso.net
+-rw-r--r--  1 runner  staff  1387 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/metadata.json
+-rw-r--r--  1 runner  staff  359872 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/model.espresso.weights
+drwxr-xr-x  3 runner  staff  96 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/model
+drwxr-xr-x  3 runner  staff  96 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/neural_network_optionals
+-rw-r--r--  1 runner  staff  163 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/coremldata.bin
+drwxr-xr-x  3 runner  staff  96 Dec 30 11:27 ios-webview-host/Resources/ai-model/screen_anchor_net.mlmodelc/analytics

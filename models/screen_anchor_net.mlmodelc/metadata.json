@@ -1,0 +1,60 @@
+[
+  {
+    "metadataOutputVersion" : "3.0",
+    "storagePrecision" : "Float32",
+    "outputSchema" : [
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Double",
+        "formattedType" : "MultiArray (Double 57 × 1 × 1)",
+        "shortDescription" : "",
+        "shape" : "[57, 1, 1]",
+        "name" : "scores",
+        "type" : "MultiArray"
+      }
+    ],
+    "modelParameters" : [
+
+    ],
+    "specificationVersion" : 1,
+    "computePrecision" : "Float16",
+    "isUpdatable" : "0",
+    "stateSchema" : [
+
+    ],
+    "availability" : {
+      "macOS" : "10.13",
+      "tvOS" : "11.0",
+      "visionOS" : "1.0",
+      "watchOS" : "4.0",
+      "iOS" : "11.0",
+      "macCatalyst" : "11.0"
+    },
+    "modelType" : {
+      "name" : "MLModelType_neuralNetwork"
+    },
+    "userDefinedMetadata" : {
+
+    },
+    "inputSchema" : [
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Double",
+        "formattedType" : "MultiArray (Double 3 × 216 × 384)",
+        "shortDescription" : "",
+        "shape" : "[3, 216, 384]",
+        "name" : "image",
+        "type" : "MultiArray"
+      }
+    ],
+    "generatedClassName" : "screen_anchor_net",
+    "neuralNetworkLayerTypeHistogram" : {
+      "ActivationReLU" : 5,
+      "PoolingINVALID" : 1,
+      "Convolution" : 6
+    },
+    "method" : "predict"
+  }
+]

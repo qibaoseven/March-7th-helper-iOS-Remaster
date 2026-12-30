@@ -1,0 +1,36 @@
+{
+ "checkpoint": "/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/out/models/screen_anchor_net_ft_state.pt",
+ "asset": "/Users/runner/work/March-7th-helper-iOS-Remaster/March-7th-helper-iOS-Remaster/ai-training/out/models/screen_anchor_net.aimodel",
+ "files": [
+  [
+   "main.hash",
+   32
+  ],
+  [
+   "main.mlirb",
+   367340
+  ],
+  [
+   "metadata.json",
+   103
+  ]
+ ],
+ "input": {
+  "name": "image",
+  "shape": [
+   1,
+   3,
+   216,
+   384
+  ],
+  "dtype": "float32"
+ },
+ "output": {
+  "name": "scores",
+  "shape": [
+   1,
+   57
+  ],
+  "dtype": "float32"
+ }
+}
